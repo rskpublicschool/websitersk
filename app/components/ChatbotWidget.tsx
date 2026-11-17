@@ -22,31 +22,38 @@ const FONT_MONO = "var(--font-mono, ui-monospace, 'IBM Plex Mono', monospace)";
 
 type MsgType = 'language' | 'mainMenu' | 'classList' | 'phoneInput' | 'feeResult' | 'facilities' | 'admission' | 'direction';
 
+interface FeeDetails {
+  monthlyFee: number;
+  admissionCharge: number | null;
+  developmentCharge: number;
+  miscCharge: number;
+}
+
 interface ChatMessage {
   id: string;
   sender: 'bot' | 'user';
   text: string;
   type?: MsgType;
   classSelected?: string;
-  feeData?: { monthlyFee: number; totalFee: number };
+  feeData?: FeeDetails;
 }
 
-const CLASS_FEE_MAP: Record<string, { monthlyFee: number; totalFee: number }> = {
-  'Play / Nursery': { monthlyFee: 1080, totalFee: 9630 },
-  LKG: { monthlyFee: 1180, totalFee: 9730 },
-  UKG: { monthlyFee: 1180, totalFee: 9730 },
-  'Class 1': { monthlyFee: 1480, totalFee: 10440 },
-  'Class 2': { monthlyFee: 1480, totalFee: 10440 },
-  'Class 3': { monthlyFee: 1680, totalFee: 10740 },
-  'Class 4': { monthlyFee: 1680, totalFee: 10740 },
-  'Class 5': { monthlyFee: 1880, totalFee: 15040 },
-  'Class 6': { monthlyFee: 1880, totalFee: 15040 },
-  'Class 7': { monthlyFee: 2080, totalFee: 15350 },
-  'Class 8': { monthlyFee: 2080, totalFee: 15350 },
-  'Class 9': { monthlyFee: 2380, totalFee: 15950 },
-  'Class 10': { monthlyFee: 2380, totalFee: 6450 },
-  'Class 11': { monthlyFee: 2580, totalFee: 19580 },
-  'Class 12': { monthlyFee: 2580, totalFee: 6580 },
+const CLASS_FEE_MAP: Record<string, FeeDetails> = {
+  'Play / Nursery': { monthlyFee: 1080, admissionCharge: 4000, developmentCharge: 2000, miscCharge: 800 },
+  LKG: { monthlyFee: 1180, admissionCharge: 4000, developmentCharge: 2000, miscCharge: 800 },
+  UKG: { monthlyFee: 1180, admissionCharge: 4000, developmentCharge: 2000, miscCharge: 800 },
+  'Class 1': { monthlyFee: 1480, admissionCharge: 4000, developmentCharge: 2300, miscCharge: 900 },
+  'Class 2': { monthlyFee: 1480, admissionCharge: 4000, developmentCharge: 2300, miscCharge: 900 },
+  'Class 3': { monthlyFee: 1680, admissionCharge: 4000, developmentCharge: 2300, miscCharge: 1000 },
+  'Class 4': { monthlyFee: 1680, admissionCharge: 4000, developmentCharge: 2300, miscCharge: 1000 },
+  'Class 5': { monthlyFee: 1880, admissionCharge: 8000, developmentCharge: 2300, miscCharge: 1200 },
+  'Class 6': { monthlyFee: 1880, admissionCharge: 8000, developmentCharge: 2300, miscCharge: 1200 },
+  'Class 7': { monthlyFee: 2080, admissionCharge: 8000, developmentCharge: 2500, miscCharge: 1500 },
+  'Class 8': { monthlyFee: 2080, admissionCharge: 8000, developmentCharge: 2500, miscCharge: 1500 },
+  'Class 9': { monthlyFee: 2380, admissionCharge: 8000, developmentCharge: 2500, miscCharge: 1500 },
+  'Class 10': { monthlyFee: 2380, admissionCharge: null, developmentCharge: 2500, miscCharge: 1500 },
+  'Class 11': { monthlyFee: 2500, admissionCharge: 10000, developmentCharge: 2500, miscCharge: 1800 },
+  'Class 12': { monthlyFee: 2580, admissionCharge: null, developmentCharge: 2500, miscCharge: 1800 },
 };
 const CLASS_LIST = Object.keys(CLASS_FEE_MAP);
 
@@ -231,7 +238,7 @@ export default function ChatbotWidget() {
     <div className="fixed bottom-20 right-4 z-40 flex flex-col items-end">
       {isOpen && (
         <div
-          className="relative w-[290px] sm:w-[320px] h-[370px] sm:h-[410px] rounded-xl shadow-2xl flex flex-col overflow-hidden mb-2.5"
+          className="relative w-[300px] sm:w-[340px] h-[430px] sm:h-[470px] rounded-xl shadow-2xl flex flex-col overflow-hidden mb-2.5"
           style={{ background: T.paper, border: `1px solid ${T.line}` }}
         >
           {/* Header — ledger ink bar, brass seal avatar */}
@@ -352,31 +359,85 @@ export default function ChatbotWidget() {
                   )}
 
                   {msg.type === 'feeResult' && msg.feeData && (
-                    <div className="mt-2 space-y-1.5 p-2.5 rounded-md text-[11px]" style={{ background: '#fffdf8', border: `1px solid ${T.line}` }}>
+                    <div className="mt-2 space-y-1.5 p-2 rounded-md text-[11px]" style={{ background: '#fffdf8', border: `1px solid ${T.line}` }}>
                       <div className="flex justify-between items-center pb-1" style={{ borderBottom: `1px solid ${T.line}` }}>
                         <span style={{ color: T.inkMuted }}>{isHi ? 'चयनित कक्षा:' : 'Selected Class:'}</span>
-                        <span className="font-bold" style={{ color: T.ink }}>{msg.classSelected}</span>
+                        <span className="font-bold text-xs" style={{ color: T.ink }}>{msg.classSelected}</span>
                       </div>
+
+                      {/* 1. Monthly Fee */}
                       <div className="flex justify-between items-center py-1 px-2 rounded" style={{ background: T.paperAlt }}>
-                        <span className="font-semibold" style={{ color: T.ink }}>{isHi ? 'मासिक फ़ीस:' : 'Monthly Fee:'}</span>
+                        <span className="font-semibold" style={{ color: T.ink }}>
+                          {isHi ? 'मासिक शुल्क:' : 'Monthly Fee:'}
+                        </span>
                         <span className="font-extrabold" style={{ color: T.sage }}>
                           ₹{msg.feeData.monthlyFee.toLocaleString('en-IN')}/month
                         </span>
                       </div>
+
+                      {/* 2. Admission Charge (One Time) */}
                       <div className="flex justify-between items-center py-1 px-2 rounded" style={{ background: T.paperAlt }}>
-                        <span className="font-semibold" style={{ color: T.ink }}>{isHi ? 'एडमिशन के समय फ़ीस:' : 'Fee During Admission:'}</span>
-                        <span className="font-extrabold" style={{ color: T.brass }}>₹{msg.feeData.totalFee.toLocaleString('en-IN')}</span>
+                        <div>
+                          <span className="font-semibold" style={{ color: T.ink }}>
+                            {isHi ? 'एडमिशन शुल्क:' : 'Admission Charge:'}
+                          </span>
+                          <span className="text-[9px] block text-gray-500">{isHi ? '(एक बार)' : '(one time)'}</span>
+                        </div>
+                        <span className="font-bold" style={{ color: T.brass }}>
+                          {msg.feeData.admissionCharge !== null
+                            ? `₹${msg.feeData.admissionCharge.toLocaleString('en-IN')}`
+                            : '—'}
+                        </span>
                       </div>
+
+                      {/* 3. Development Charge (Yearly) */}
+                      <div className="flex justify-between items-center py-1 px-2 rounded" style={{ background: T.paperAlt }}>
+                        <div>
+                          <span className="font-semibold" style={{ color: T.ink }}>
+                            {isHi ? 'डेवलपमेंट शुल्क:' : 'Development Charge:'}
+                          </span>
+                          <span className="text-[9px] block text-gray-500">{isHi ? '(वार्षिक)' : '(yearly)'}</span>
+                        </div>
+                        <span className="font-bold" style={{ color: T.ink }}>
+                          ₹{msg.feeData.developmentCharge.toLocaleString('en-IN')}
+                        </span>
+                      </div>
+
+                      {/* 4. Miscellaneous Charge */}
+                      <div className="flex justify-between items-center py-1 px-2 rounded" style={{ background: T.paperAlt }}>
+                        <span className="font-semibold" style={{ color: T.ink }}>
+                          {isHi ? 'विविध शुल्क:' : 'Miscellaneous Charge:'}
+                        </span>
+                        <span className="font-bold" style={{ color: T.ink }}>
+                          ₹{msg.feeData.miscCharge.toLocaleString('en-IN')}
+                        </span>
+                      </div>
+
+                      {/* Additional Charges / Note */}
+                      <div className="p-1.5 rounded text-[9px] leading-tight" style={{ background: T.paper, border: `1px dashed ${T.line}` }}>
+                        <div className="font-bold mb-0.5" style={{ color: T.ink }}>
+                          {isHi ? 'अतिरिक्त शुल्क (Additional Charges):' : 'Additional Charges:'}
+                        </div>
+                        <div className="space-y-0.5" style={{ color: T.inkMuted }}>
+                          <div>• <strong>{isHi ? 'अनुपस्थिति शुल्क:' : 'Absent Charge:'}</strong> {isHi ? 'महीने में अनुपस्थिति अनुसार (₹50 प्रति दिन)' : 'As per absence in a month (₹50 per day)'}</div>
+                          <div>• <strong>{isHi ? 'ट्रांसपोर्ट:' : 'Transport:'}</strong> {isHi ? 'स्कूल से स्टॉप अनुसार' : 'As per stop from school'}</div>
+                        </div>
+                      </div>
+
                       <button
-                        onClick={() =>
+                        onClick={() => {
+                          const admText = msg.feeData?.admissionCharge !== null ? `₹${msg.feeData?.admissionCharge}` : 'N/A';
+                          const shareText = `Hi RSK Public School, I enquired for ${msg.classSelected} fees:\n` +
+                            `- Monthly Fee: ₹${msg.feeData?.monthlyFee}/month\n` +
+                            `- Admission Charge (One Time): ${admText}\n` +
+                            `- Development Charge (Yearly): ₹${msg.feeData?.developmentCharge}\n` +
+                            `- Miscellaneous Charge: ₹${msg.feeData?.miscCharge}`;
                           window.open(
-                            `https://wa.me/919631160967?text=Hi%20RSK%20Public%20School%2C%20I%20enquired%20for%20${encodeURIComponent(
-                              msg.classSelected || ''
-                            )}%20fees%20(Monthly%3A%20%E2%82%B9${msg.feeData?.monthlyFee}%2Fmo%2C%20Total%3A%20%E2%82%B9${msg.feeData?.totalFee}).`,
+                            `https://wa.me/919631160967?text=${encodeURIComponent(shareText)}`,
                             '_blank'
-                          )
-                        }
-                        className="w-full mt-1.5 py-1.5 px-2 text-white font-bold text-[10px] rounded text-center"
+                          );
+                        }}
+                        className="w-full mt-1.5 py-1.5 px-2 text-white font-bold text-[10px] rounded text-center transition-opacity hover:opacity-90"
                         style={{ background: T.maroon }}
                       >
                         💬 {isHi ? 'एडमिशन हेतु व्हाट्सएप चैट करें' : 'Chat on WhatsApp for Admission'}
