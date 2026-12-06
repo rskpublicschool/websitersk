@@ -156,7 +156,7 @@ export default function Header() {
           </div>
 
           {/* Navigation */}
-          <nav className="hidden lg:flex items-center justify-center py-2.5 gap-1">
+          <nav className="hidden lg:flex flex-wrap items-center justify-center py-2.5 gap-y-1 gap-x-0.5">
             {navigationItems.map((item) => (
               <div
                 key={item.href}
