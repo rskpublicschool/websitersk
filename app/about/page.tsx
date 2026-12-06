@@ -7,12 +7,13 @@ import Button from '@/app/components/Button';
 
 export const metadata: Metadata = {
   title: "About Us - Leadership & Vision",
-  description: "Learn about RSK Public School's history, leadership, mission, and commitment to educational excellence.",
+  description: "Learn about RSK Public School in Bastipur, Dehri on Sone (Est. 2007, CBSE Affiliation No. 331083), our leadership, mission, and commitment to quality education.",
+  alternates: { canonical: '/about' },
 };
 
 export default function AboutPage() {
   return (
-    <div className="min-h-screen bg-gray-50 py-16">
+    <div className="min-h-screen bg-sky-50/40 py-16">
       <div className="container mx-auto px-4">
         <SectionTitle centered subtitle="Our Story, Leadership, and Commitment to Excellence">
           About RSK Public School
@@ -28,8 +29,8 @@ export default function AboutPage() {
                 young minds and shaping future leaders through holistic education.
               </p>
               <p className="text-gray-600">
-                Our journey of over two decades has been marked by academic excellence, innovative teaching
-                methods, and a deep commitment to student development.
+                Since our founding in 2007, our journey has been marked by steady academic standards, structured
+                teaching methods, and a deep commitment to student development.
               </p>
             </CardBody>
           </Card>
@@ -84,8 +85,8 @@ export default function AboutPage() {
 
             <Link href="/about/discipline">
               <Card hover className="h-full cursor-pointer overflow-hidden">
-                <div className="h-48 bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center">
-                  <svg className="w-20 h-20 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div className="h-48 bg-gradient-to-br from-sky-50 to-cyan-100 flex items-center justify-center">
+                  <svg className="w-20 h-20 text-cyan-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
                   </svg>
                 </div>
@@ -111,7 +112,7 @@ export default function AboutPage() {
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 max-w-3xl mx-auto justify-items-center">
-                <div className="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-xl overflow-hidden shadow-lg border border-blue-100 w-full max-w-[300px]">
+                <div className="bg-gradient-to-br from-sky-50 to-cyan-50 rounded-xl overflow-hidden shadow-lg border border-sky-100 w-full max-w-[300px]">
                   <div className="aspect-[9/16] bg-slate-900 flex items-center justify-center">
                     <video
                       className="w-full h-full object-contain bg-black"
@@ -123,7 +124,7 @@ export default function AboutPage() {
                   </div>
                   <div className="p-5">
                     <div className="flex items-center mb-3">
-                      <div className="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center mr-3 flex-shrink-0">
+                      <div className="w-10 h-10 bg-cyan-500 rounded-full flex items-center justify-center mr-3 flex-shrink-0">
                         <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
                         </svg>
@@ -139,7 +140,7 @@ export default function AboutPage() {
                   </div>
                 </div>
 
-                <div className="bg-gradient-to-br from-emerald-50 to-green-50 rounded-xl overflow-hidden shadow-lg border border-emerald-100 w-full max-w-[300px]">
+                <div className="bg-gradient-to-br from-cyan-50 to-green-50 rounded-xl overflow-hidden shadow-lg border border-cyan-100 w-full max-w-[300px]">
                   <div className="aspect-[9/16] bg-slate-900 flex items-center justify-center">
                     <video
                       className="w-full h-full object-contain bg-black"
@@ -151,7 +152,7 @@ export default function AboutPage() {
                   </div>
                   <div className="p-5">
                     <div className="flex items-center mb-3">
-                      <div className="w-10 h-10 bg-emerald-500 rounded-full flex items-center justify-center mr-3 flex-shrink-0">
+                      <div className="w-10 h-10 bg-cyan-600 rounded-full flex items-center justify-center mr-3 flex-shrink-0">
                         <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
                         </svg>
@@ -197,8 +198,8 @@ export default function AboutPage() {
             <Card>
               <CardBody className="p-8">
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
-                    <svg className="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <div className="w-12 h-12 bg-sky-100 rounded-lg flex items-center justify-center">
+                    <svg className="w-6 h-6 text-cyan-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
                     </svg>
@@ -238,8 +239,8 @@ export default function AboutPage() {
               <h3 className="text-2xl font-bold text-gray-900 mb-6 text-center">Our Core Values</h3>
               <div className="grid md:grid-cols-3 gap-6">
                 <div className="text-center">
-                  <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <svg className="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <div className="w-16 h-16 bg-sky-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <svg className="w-8 h-8 text-cyan-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
                     </svg>
                   </div>
@@ -262,8 +263,8 @@ export default function AboutPage() {
                 </div>
 
                 <div className="text-center">
-                  <div className="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <svg className="w-8 h-8 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <div className="w-16 h-16 bg-cyan-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <svg className="w-8 h-8 text-cyan-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
                     </svg>
                   </div>
@@ -274,8 +275,8 @@ export default function AboutPage() {
                 </div>
 
                 <div className="text-center">
-                  <div className="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <svg className="w-8 h-8 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <div className="w-16 h-16 bg-sky-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <svg className="w-8 h-8 text-cyan-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
                     </svg>
                   </div>
@@ -298,8 +299,8 @@ export default function AboutPage() {
                 </div>
 
                 <div className="text-center">
-                  <div className="w-16 h-16 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <svg className="w-8 h-8 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <div className="w-16 h-16 bg-cyan-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <svg className="w-8 h-8 text-cyan-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
                     </svg>
                   </div>

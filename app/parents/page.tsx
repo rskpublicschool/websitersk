@@ -1,7 +1,14 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import Button from '../components/Button';
 import SectionTitle from '../components/SectionTitle';
 import { Card, CardBody } from '../components/Card';
+
+export const metadata: Metadata = {
+  title: 'Parent Experience & Partnership',
+  description: 'Why families in Dehri on Sone and Rohtas trust RSK Public School (Est. 2007) for transparent communication, safe campus, and CBSE academics.',
+  alternates: { canonical: '/parents' },
+};
 
 export default function ParentsPage() {
   return (
@@ -16,15 +23,15 @@ export default function ParentsPage() {
             className="w-full h-full object-cover"
           />
           {/* Enhanced gradient overlay */}
-          <div className="absolute inset-0 bg-gradient-to-br from-emerald-900/80 via-green-900/70 to-teal-900/80"></div>
+          <div className="absolute inset-0 bg-gradient-to-br from-sky-950/80 via-green-900/70 to-teal-900/80"></div>
           <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent"></div>
         </div>
         
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 lg:py-24 relative z-10">
           <div className="max-w-5xl mx-auto text-center">
             {/* Badge */}
-            <div className="inline-block mb-6 px-6 py-3 bg-gradient-to-r from-emerald-500/20 to-green-500/20 backdrop-blur-md rounded-full border border-emerald-300/40 shadow-lg">
-              <span className="text-sm sm:text-base font-semibold text-emerald-100">Trusted by 1000+ Parents • 20+ Years of Excellence</span>
+            <div className="inline-block mb-6 px-6 py-3 bg-gradient-to-r from-cyan-600/20 to-green-500/20 backdrop-blur-md rounded-full border border-cyan-300/40 shadow-lg">
+              <span className="text-sm sm:text-base font-semibold text-cyan-100">Trusted by 1000+ Parents • Serving Dehri Since 2007</span>
             </div>
             
             {/* Main Heading */}
@@ -39,7 +46,7 @@ export default function ParentsPage() {
             
             {/* Primary Action Button */}
             <div className="flex justify-center items-center mb-12">
-              <Link href="/contact" className="px-10 py-5 bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 text-white font-bold rounded-xl shadow-xl hover:shadow-2xl transform hover:scale-105 transition-all duration-300 flex items-center justify-center group">
+              <Link href="/contact" className="px-10 py-5 bg-gradient-to-r from-cyan-600 to-teal-600 hover:from-teal-600 hover:to-teal-700 text-white font-bold rounded-xl shadow-xl hover:shadow-2xl transform hover:scale-105 transition-all duration-300 flex items-center justify-center group">
                 <svg className="w-6 h-6 mr-3 group-hover:rotate-12 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
                 </svg>
@@ -78,24 +85,24 @@ export default function ParentsPage() {
       </section>
 
       {/* RSK's Unique Value Proposition */}
-      <section className="py-12 sm:py-16 lg:py-20 bg-gray-50">
+      <section className="py-12 sm:py-16 lg:py-20 bg-sky-50/40">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <SectionTitle centered subtitle="What makes RSK the preferred choice for your child's future">
             Why Parents Trust RSK
           </SectionTitle>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 lg:gap-10">
-            <Card hover className="bg-gradient-to-br from-blue-50 to-blue-100 border border-blue-200 hover:shadow-lg transition-all duration-300">
+            <Card hover className="bg-gradient-to-br from-sky-50 to-sky-100 border border-sky-200 hover:shadow-lg transition-all duration-300">
               <CardBody className="px-4 py-6">
                 <div className="mb-4">
                   <img 
                     src="/experienceimages/cbse school in dehri on sone RSK public school academic success.jpeg" 
                     alt="Students achieving academic success and 100% results at RSK"
-                    className="w-full h-44 object-contain bg-blue-50/80 rounded-lg mb-4 p-1"
+                    className="w-full h-44 object-contain bg-sky-50/80 rounded-lg mb-4 p-1"
                   />
                 </div>
                 <div className="text-center">
-                  <div className="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center mx-auto mb-3 shadow-lg">
+                  <div className="w-12 h-12 bg-cyan-500 rounded-full flex items-center justify-center mx-auto mb-3 shadow-lg">
                     <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
                     </svg>
@@ -131,17 +138,17 @@ export default function ParentsPage() {
               </CardBody>
             </Card>
 
-            <Card hover className="bg-gradient-to-br from-purple-50 to-purple-100 border border-purple-200 hover:shadow-lg transition-all duration-300">
+            <Card hover className="bg-gradient-to-br from-cyan-50 to-cyan-100 border border-cyan-200 hover:shadow-lg transition-all duration-300">
               <CardBody className="px-4 py-6">
                 <div className="mb-4">
                   <img 
                     src="/activitiesandevent/rsk public school dehri annuals day celebration.jpg" 
                     alt="Students participating in holistic development activities at RSK annual day"
-                    className="w-full h-44 object-contain bg-purple-50/80 rounded-lg mb-4 p-1"
+                    className="w-full h-44 object-contain bg-cyan-50/80 rounded-lg mb-4 p-1"
                   />
                 </div>
                 <div className="text-center">
-                  <div className="w-12 h-12 bg-purple-500 rounded-full flex items-center justify-center mx-auto mb-3 shadow-lg">
+                  <div className="w-12 h-12 bg-cyan-500 rounded-full flex items-center justify-center mx-auto mb-3 shadow-lg">
                     <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z" />
                     </svg>
@@ -154,17 +161,17 @@ export default function ParentsPage() {
               </CardBody>
             </Card>
 
-            <Card hover className="bg-gradient-to-br from-amber-50 to-amber-100 border border-amber-200 hover:shadow-lg transition-all duration-300">
+            <Card hover className="bg-gradient-to-br from-sky-50 to-sky-100 border border-sky-200 hover:shadow-lg transition-all duration-300">
               <CardBody className="px-4 py-6">
                 <div className="mb-4">
                   <img 
                     src="/experienceimages/safe transport rsk public school dehri on sone best cbse school in dehri on sone.png" 
                     alt="Safe and secure transport system ensuring student safety at RSK"
-                    className="w-full h-44 object-contain bg-amber-50/80 rounded-lg mb-4 p-1"
+                    className="w-full h-44 object-contain bg-sky-50/80 rounded-lg mb-4 p-1"
                   />
                 </div>
                 <div className="text-center">
-                  <div className="w-12 h-12 bg-amber-500 rounded-full flex items-center justify-center mx-auto mb-3 shadow-lg">
+                  <div className="w-12 h-12 bg-cyan-600 rounded-full flex items-center justify-center mx-auto mb-3 shadow-lg">
                     <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
                     </svg>
@@ -200,17 +207,17 @@ export default function ParentsPage() {
               </CardBody>
             </Card>
 
-            <Card hover className="bg-gradient-to-br from-indigo-50 to-indigo-100 border border-indigo-200 hover:shadow-lg transition-all duration-300">
+            <Card hover className="bg-gradient-to-br from-cyan-50 to-cyan-100 border border-cyan-200 hover:shadow-lg transition-all duration-300">
               <CardBody className="px-4 py-6">
                 <div className="mb-4">
                   <img 
                     src="/experienceimages/cbse school in dehri on sone RSK public school academic excellence.jpeg" 
                     alt="CBSE excellence and modern teaching methods at RSK Public School"
-                    className="w-full h-44 object-contain bg-indigo-50/80 rounded-lg mb-4 p-1"
+                    className="w-full h-44 object-contain bg-cyan-50/80 rounded-lg mb-4 p-1"
                   />
                 </div>
                 <div className="text-center">
-                  <div className="w-12 h-12 bg-indigo-500 rounded-full flex items-center justify-center mx-auto mb-3 shadow-lg">
+                  <div className="w-12 h-12 bg-cyan-600 rounded-full flex items-center justify-center mx-auto mb-3 shadow-lg">
                     <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
                     </svg>
@@ -248,7 +255,7 @@ export default function ParentsPage() {
               </div>
               <div className="p-4">
                 <div className="flex items-center mb-3">
-                  <div className="w-10 h-10 bg-purple-500 rounded-full flex items-center justify-center mr-3 flex-shrink-0">
+                  <div className="w-10 h-10 bg-cyan-500 rounded-full flex items-center justify-center mr-3 flex-shrink-0">
                     <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
                     </svg>
@@ -278,7 +285,7 @@ export default function ParentsPage() {
               </div>
               <div className="p-4">
                 <div className="flex items-center mb-3">
-                  <div className="w-10 h-10 bg-indigo-500 rounded-full flex items-center justify-center mr-3 flex-shrink-0">
+                  <div className="w-10 h-10 bg-cyan-600 rounded-full flex items-center justify-center mr-3 flex-shrink-0">
                     <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
                     </svg>
@@ -365,7 +372,7 @@ export default function ParentsPage() {
               </div>
               <div className="p-4">
                 <div className="flex items-center mb-3">
-                  <div className="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center mr-3 flex-shrink-0">
+                  <div className="w-10 h-10 bg-cyan-500 rounded-full flex items-center justify-center mr-3 flex-shrink-0">
                     <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 7.172V5L8 4z" />
                     </svg>
@@ -385,7 +392,7 @@ export default function ParentsPage() {
       </section>
 
       {/* Student Improvement Data Center */}
-      <section className="py-12 sm:py-16 lg:py-20 bg-gradient-to-br from-emerald-50 via-green-50 to-teal-50">
+      <section className="py-12 sm:py-16 lg:py-20 bg-gradient-to-br from-cyan-50 via-green-50 to-teal-50">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <SectionTitle centered subtitle="Measurable transformation in every child who joins RSK">
             Student Improvement Statistics
@@ -401,34 +408,34 @@ export default function ParentsPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
               <div className="bg-white rounded-xl p-6 shadow-lg border border-emerald-200 text-center">
-                <div className="w-16 h-16 bg-emerald-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                <div className="w-16 h-16 bg-cyan-600 rounded-full flex items-center justify-center mx-auto mb-4">
                   <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                   </svg>
                 </div>
-                <div className="text-3xl font-bold text-emerald-600 mb-2">90%</div>
+                <div className="text-3xl font-bold text-teal-600 mb-2">90%</div>
                 <h4 className="font-semibold text-gray-800 mb-2">Confidence Level Increase</h4>
                 <p className="text-sm text-gray-600">Increase in self-confidence and public speaking abilities</p>
               </div>
 
-              <div className="bg-white rounded-xl p-6 shadow-lg border border-blue-200 text-center">
-                <div className="w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center mx-auto mb-4">
+              <div className="bg-white rounded-xl p-6 shadow-lg border border-sky-200 text-center">
+                <div className="w-16 h-16 bg-cyan-500 rounded-full flex items-center justify-center mx-auto mb-4">
                   <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
                   </svg>
                 </div>
-                <div className="text-3xl font-bold text-blue-600 mb-2">90%</div>
+                <div className="text-3xl font-bold text-cyan-600 mb-2">90%</div>
                 <h4 className="font-semibold text-gray-800 mb-2">Communication Skill Increase</h4>
                 <p className="text-sm text-gray-600">Improvement in English communication and fluency</p>
               </div>
 
-              <div className="bg-white rounded-xl p-6 shadow-lg border border-purple-200 text-center">
-                <div className="w-16 h-16 bg-purple-500 rounded-full flex items-center justify-center mx-auto mb-4">
+              <div className="bg-white rounded-xl p-6 shadow-lg border border-cyan-200 text-center">
+                <div className="w-16 h-16 bg-cyan-500 rounded-full flex items-center justify-center mx-auto mb-4">
                   <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
                   </svg>
                 </div>
-                <div className="text-3xl font-bold text-purple-600 mb-2">80%</div>
+                <div className="text-3xl font-bold text-cyan-600 mb-2">80%</div>
                 <h4 className="font-semibold text-gray-800 mb-2">Leadership Skills Increase</h4>
                 <p className="text-sm text-gray-600">Development in leadership and team management abilities</p>
               </div>
@@ -577,8 +584,8 @@ export default function ParentsPage() {
                 </div>
                 <div className="p-6">
                   <div className="flex items-center mb-3">
-                    <div className="w-3 h-3 bg-blue-500 rounded-full mr-3"></div>
-                    <span className="text-sm font-semibold text-blue-600">LEADERSHIP SUCCESS</span>
+                    <div className="w-3 h-3 bg-cyan-500 rounded-full mr-3"></div>
+                    <span className="text-sm font-semibold text-cyan-600">LEADERSHIP SUCCESS</span>
                   </div>
                   <h4 className="font-bold text-gray-800 mb-2">NCC Cadet to District Leader</h4>
                   <p className="text-gray-600 text-sm mb-4">
@@ -604,8 +611,8 @@ export default function ParentsPage() {
                 </div>
                 <div className="p-6">
                   <div className="flex items-center mb-3">
-                    <div className="w-3 h-3 bg-purple-500 rounded-full mr-3"></div>
-                    <span className="text-sm font-semibold text-purple-600">CREATIVE SUCCESS</span>
+                    <div className="w-3 h-3 bg-cyan-500 rounded-full mr-3"></div>
+                    <span className="text-sm font-semibold text-cyan-600">CREATIVE SUCCESS</span>
                   </div>
                   <h4 className="font-bold text-gray-800 mb-2">Dancing Dreams Come True</h4>
                   <p className="text-gray-600 text-sm mb-4">
@@ -631,8 +638,8 @@ export default function ParentsPage() {
                 </div>
                 <div className="p-6">
                   <div className="flex items-center mb-3">
-                    <div className="w-3 h-3 bg-amber-500 rounded-full mr-3"></div>
-                    <span className="text-sm font-semibold text-amber-600">COMMUNICATION SUCCESS</span>
+                    <div className="w-3 h-3 bg-cyan-600 rounded-full mr-3"></div>
+                    <span className="text-sm font-semibold text-cyan-700">COMMUNICATION SUCCESS</span>
                   </div>
                   <h4 className="font-bold text-gray-800 mb-2">From Silent to School Speaker</h4>
                   <p className="text-gray-600 text-sm mb-4">
@@ -683,8 +690,8 @@ export default function ParentsPage() {
                 />
                 <div className="p-6">
                   <div className="flex items-center mb-3">
-                    <div className="w-3 h-3 bg-indigo-500 rounded-full mr-3"></div>
-                    <span className="text-sm font-semibold text-indigo-600">INNOVATION SUCCESS</span>
+                    <div className="w-3 h-3 bg-cyan-600 rounded-full mr-3"></div>
+                    <span className="text-sm font-semibold text-cyan-700">INNOVATION SUCCESS</span>
                   </div>
                   <h4 className="font-bold text-gray-800 mb-2">Science Fair Champion</h4>
                   <p className="text-gray-600 text-sm mb-4">
@@ -702,7 +709,7 @@ export default function ParentsPage() {
           </div>
 
           {/* Success Statistics */}
-          <div className="bg-gradient-to-r from-emerald-50 to-green-50 rounded-2xl p-8 mb-12 border border-emerald-200">
+          <div className="bg-gradient-to-r from-cyan-50 to-green-50 rounded-2xl p-8 mb-12 border border-emerald-200">
             <div className="text-center mb-6">
               <h3 className="text-2xl font-bold text-gray-800 mb-2">🌟 Student Success Impact</h3>
               <p className="text-gray-600">Real measurable results from RSK students</p>
@@ -710,19 +717,19 @@ export default function ParentsPage() {
             
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
               <div>
-                <div className="text-3xl font-bold text-emerald-600 mb-2">85%</div>
+                <div className="text-3xl font-bold text-teal-600 mb-2">85%</div>
                 <div className="text-sm text-gray-600">Students show improved confidence within 6 months</div>
               </div>
               <div>
-                <div className="text-3xl font-bold text-blue-600 mb-2">95%</div>
+                <div className="text-3xl font-bold text-cyan-600 mb-2">95%</div>
                 <div className="text-sm text-gray-600">Parents report positive behavioral changes</div>
               </div>
               <div>
-                <div className="text-3xl font-bold text-purple-600 mb-2">78%</div>
+                <div className="text-3xl font-bold text-cyan-600 mb-2">78%</div>
                 <div className="text-sm text-gray-600">Students develop new talents & hobbies</div>
               </div>
               <div>
-                <div className="text-3xl font-bold text-amber-600 mb-2">92%</div>
+                <div className="text-3xl font-bold text-cyan-700 mb-2">92%</div>
                 <div className="text-sm text-gray-600">Academic improvement in first year</div>
               </div>
             </div>
@@ -735,7 +742,7 @@ export default function ParentsPage() {
           </div>
 
           {/* Performance Tracking Showcase */}
-          <div className="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl p-8 mb-12 border border-blue-200">
+          <div className="bg-gradient-to-br from-sky-50 to-cyan-50 rounded-2xl p-8 mb-12 border border-sky-200">
             <div className="text-center mb-8">
               <h3 className="text-2xl sm:text-3xl font-bold text-gray-800 mb-4">
                 Individual Performance Tracking
@@ -755,7 +762,7 @@ export default function ParentsPage() {
               </div>
               <div className="space-y-6">
                 <div className="flex items-start">
-                  <div className="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center mr-4 mt-1">
+                  <div className="w-8 h-8 bg-cyan-500 rounded-full flex items-center justify-center mr-4 mt-1">
                     <svg className="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
                       <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                     </svg>
@@ -779,7 +786,7 @@ export default function ParentsPage() {
                 </div>
                 
                 <div className="flex items-start">
-                  <div className="w-8 h-8 bg-purple-500 rounded-full flex items-center justify-center mr-4 mt-1">
+                  <div className="w-8 h-8 bg-cyan-500 rounded-full flex items-center justify-center mr-4 mt-1">
                     <svg className="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
                       <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                     </svg>
@@ -796,7 +803,7 @@ export default function ParentsPage() {
       </section>
 
       {/* School Services & Programs */}
-      <section className="py-12 sm:py-16 lg:py-20 bg-gray-50">
+      <section className="py-12 sm:py-16 lg:py-20 bg-sky-50/40">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <SectionTitle centered subtitle="Comprehensive programs designed for complete development">
             Our Services & Programs
@@ -807,7 +814,7 @@ export default function ParentsPage() {
             <Card className="bg-white shadow-xl border border-gray-200">
               <CardBody className="p-6">
                 <div className="text-center mb-6">
-                  <div className="w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <div className="w-16 h-16 bg-cyan-500 rounded-full flex items-center justify-center mx-auto mb-4">
                     <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
                     </svg>
@@ -818,7 +825,7 @@ export default function ParentsPage() {
                 
                 {/* Image Carousel Placeholder */}
                 <div className="mb-4">
-                  <div className="relative h-48 bg-gradient-to-br from-blue-100 to-blue-200 rounded-lg overflow-hidden">
+                  <div className="relative h-48 bg-gradient-to-br from-sky-100 to-sky-200 rounded-lg overflow-hidden">
                     <img 
                       src="/rsk public school dehri cbse building image.webp" 
                       alt="CBSE building and comprehensive curriculum for grades 1-12"
@@ -836,19 +843,19 @@ export default function ParentsPage() {
                     <h4 className="text-xs font-semibold text-gray-800 mb-2 uppercase tracking-wide">Primary (Classes 1-5)</h4>
                     <div className="grid grid-cols-2 gap-1">
                       <div className="flex items-center text-xs text-gray-700">
-                        <span className="w-1.5 h-1.5 bg-blue-500 rounded-full mr-2"></span>
+                        <span className="w-1.5 h-1.5 bg-cyan-500 rounded-full mr-2"></span>
                         English
                       </div>
                       <div className="flex items-center text-xs text-gray-700">
-                        <span className="w-1.5 h-1.5 bg-blue-500 rounded-full mr-2"></span>
+                        <span className="w-1.5 h-1.5 bg-cyan-500 rounded-full mr-2"></span>
                         Hindi
                       </div>
                       <div className="flex items-center text-xs text-gray-700">
-                        <span className="w-1.5 h-1.5 bg-blue-500 rounded-full mr-2"></span>
+                        <span className="w-1.5 h-1.5 bg-cyan-500 rounded-full mr-2"></span>
                         Mathematics
                       </div>
                       <div className="flex items-center text-xs text-gray-700">
-                        <span className="w-1.5 h-1.5 bg-blue-500 rounded-full mr-2"></span>
+                        <span className="w-1.5 h-1.5 bg-cyan-500 rounded-full mr-2"></span>
                         EVS
                       </div>
                     </div>
@@ -859,27 +866,27 @@ export default function ParentsPage() {
                     <h4 className="text-xs font-semibold text-gray-800 mb-2 uppercase tracking-wide">Middle (Classes 6-8)</h4>
                     <div className="grid grid-cols-2 gap-1">
                       <div className="flex items-center text-xs text-gray-700">
-                        <span className="w-1.5 h-1.5 bg-blue-500 rounded-full mr-2"></span>
+                        <span className="w-1.5 h-1.5 bg-cyan-500 rounded-full mr-2"></span>
                         English
                       </div>
                       <div className="flex items-center text-xs text-gray-700">
-                        <span className="w-1.5 h-1.5 bg-blue-500 rounded-full mr-2"></span>
+                        <span className="w-1.5 h-1.5 bg-cyan-500 rounded-full mr-2"></span>
                         Hindi
                       </div>
                       <div className="flex items-center text-xs text-gray-700">
-                        <span className="w-1.5 h-1.5 bg-blue-500 rounded-full mr-2"></span>
+                        <span className="w-1.5 h-1.5 bg-cyan-500 rounded-full mr-2"></span>
                         Mathematics
                       </div>
                       <div className="flex items-center text-xs text-gray-700">
-                        <span className="w-1.5 h-1.5 bg-blue-500 rounded-full mr-2"></span>
+                        <span className="w-1.5 h-1.5 bg-cyan-500 rounded-full mr-2"></span>
                         Science
                       </div>
                       <div className="flex items-center text-xs text-gray-700">
-                        <span className="w-1.5 h-1.5 bg-blue-500 rounded-full mr-2"></span>
+                        <span className="w-1.5 h-1.5 bg-cyan-500 rounded-full mr-2"></span>
                         Social Science
                       </div>
                       <div className="flex items-center text-xs text-gray-700">
-                        <span className="w-1.5 h-1.5 bg-blue-500 rounded-full mr-2"></span>
+                        <span className="w-1.5 h-1.5 bg-cyan-500 rounded-full mr-2"></span>
                         Sanskrit/Urdu
                       </div>
                     </div>
@@ -890,27 +897,27 @@ export default function ParentsPage() {
                     <h4 className="text-xs font-semibold text-gray-800 mb-2 uppercase tracking-wide">Secondary (Classes 9-10)</h4>
                     <div className="grid grid-cols-2 gap-1">
                       <div className="flex items-center text-xs text-gray-700">
-                        <span className="w-1.5 h-1.5 bg-blue-500 rounded-full mr-2"></span>
+                        <span className="w-1.5 h-1.5 bg-cyan-500 rounded-full mr-2"></span>
                         English
                       </div>
                       <div className="flex items-center text-xs text-gray-700">
-                        <span className="w-1.5 h-1.5 bg-blue-500 rounded-full mr-2"></span>
+                        <span className="w-1.5 h-1.5 bg-cyan-500 rounded-full mr-2"></span>
                         Hindi
                       </div>
                       <div className="flex items-center text-xs text-gray-700">
-                        <span className="w-1.5 h-1.5 bg-blue-500 rounded-full mr-2"></span>
+                        <span className="w-1.5 h-1.5 bg-cyan-500 rounded-full mr-2"></span>
                         Mathematics
                       </div>
                       <div className="flex items-center text-xs text-gray-700">
-                        <span className="w-1.5 h-1.5 bg-blue-500 rounded-full mr-2"></span>
+                        <span className="w-1.5 h-1.5 bg-cyan-500 rounded-full mr-2"></span>
                         Science
                       </div>
                       <div className="flex items-center text-xs text-gray-700">
-                        <span className="w-1.5 h-1.5 bg-blue-500 rounded-full mr-2"></span>
+                        <span className="w-1.5 h-1.5 bg-cyan-500 rounded-full mr-2"></span>
                         Social Science
                       </div>
                       <div className="flex items-center text-xs text-gray-700">
-                        <span className="w-1.5 h-1.5 bg-blue-500 rounded-full mr-2"></span>
+                        <span className="w-1.5 h-1.5 bg-cyan-500 rounded-full mr-2"></span>
                         IT/Computer
                       </div>
                     </div>
@@ -921,15 +928,15 @@ export default function ParentsPage() {
                     <h4 className="text-xs font-semibold text-gray-800 mb-2 uppercase tracking-wide">Senior Secondary (Classes 11-12)</h4>
                     <div className="grid grid-cols-1 gap-1">
                       <div className="flex items-center text-xs text-gray-700">
-                        <span className="w-1.5 h-1.5 bg-blue-500 rounded-full mr-2"></span>
+                        <span className="w-1.5 h-1.5 bg-cyan-500 rounded-full mr-2"></span>
                         Science: Physics, Chemistry, Biology, Mathematics
                       </div>
                       <div className="flex items-center text-xs text-gray-700">
-                        <span className="w-1.5 h-1.5 bg-blue-500 rounded-full mr-2"></span>
+                        <span className="w-1.5 h-1.5 bg-cyan-500 rounded-full mr-2"></span>
                         Commerce: Accountancy, Business Studies, Economics
                       </div>
                       <div className="flex items-center text-xs text-gray-700">
-                        <span className="w-1.5 h-1.5 bg-blue-500 rounded-full mr-2"></span>
+                        <span className="w-1.5 h-1.5 bg-cyan-500 rounded-full mr-2"></span>
                         Arts: History, Political Science, Geography, Psychology
                       </div>
                     </div>
@@ -1008,7 +1015,7 @@ export default function ParentsPage() {
             <Card className="bg-white shadow-xl border border-gray-200">
               <CardBody className="p-6">
                 <div className="text-center mb-6">
-                  <div className="w-16 h-16 bg-purple-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <div className="w-16 h-16 bg-cyan-500 rounded-full flex items-center justify-center mx-auto mb-4">
                     <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
                     </svg>
@@ -1019,7 +1026,7 @@ export default function ParentsPage() {
                 
                 {/* Image Carousel Placeholder */}
                 <div className="mb-4">
-                  <div className="relative h-48 bg-gradient-to-br from-purple-100 to-purple-200 rounded-lg overflow-hidden">
+                  <div className="relative h-48 bg-gradient-to-br from-cyan-100 to-cyan-200 rounded-lg overflow-hidden">
                     <img 
                       src="/skill-workshops-carousel.jpg" 
                       alt="Students in skill development workshops"
@@ -1033,19 +1040,19 @@ export default function ParentsPage() {
                 
                 <div className="space-y-2">
                   <div className="flex items-center text-sm text-gray-700">
-                    <span className="w-2 h-2 bg-purple-500 rounded-full mr-2"></span>
+                    <span className="w-2 h-2 bg-cyan-500 rounded-full mr-2"></span>
                     Robotics & Coding
                   </div>
                   <div className="flex items-center text-sm text-gray-700">
-                    <span className="w-2 h-2 bg-purple-500 rounded-full mr-2"></span>
+                    <span className="w-2 h-2 bg-cyan-500 rounded-full mr-2"></span>
                     Public Speaking
                   </div>
                   <div className="flex items-center text-sm text-gray-700">
-                    <span className="w-2 h-2 bg-purple-500 rounded-full mr-2"></span>
+                    <span className="w-2 h-2 bg-cyan-500 rounded-full mr-2"></span>
                     Leadership Training
                   </div>
                   <div className="flex items-center text-sm text-gray-700">
-                    <span className="w-2 h-2 bg-purple-500 rounded-full mr-2"></span>
+                    <span className="w-2 h-2 bg-cyan-500 rounded-full mr-2"></span>
                     Life Skills & Ethics
                   </div>
                 </div>
@@ -1175,7 +1182,7 @@ export default function ParentsPage() {
                 </div>
               </div>
 
-              <div className="bg-gradient-to-br from-purple-100 to-violet-100 rounded-xl overflow-hidden shadow-lg border border-purple-200 w-full max-w-[280px]">
+              <div className="bg-gradient-to-br from-cyan-100 to-violet-100 rounded-xl overflow-hidden shadow-lg border border-cyan-200 w-full max-w-[280px]">
                 <div className="aspect-[9/16] bg-slate-950 flex items-center justify-center">
                   <video 
                     className="w-full h-full object-contain bg-black" 
@@ -1188,7 +1195,7 @@ export default function ParentsPage() {
                 </div>
                 <div className="p-4">
                   <div className="flex items-center mb-2">
-                    <div className="w-8 h-8 bg-purple-500 rounded-full flex items-center justify-center mr-3 flex-shrink-0">
+                    <div className="w-8 h-8 bg-cyan-500 rounded-full flex items-center justify-center mr-3 flex-shrink-0">
                       <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
                       </svg>
@@ -1301,10 +1308,10 @@ export default function ParentsPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 lg:gap-10 max-w-7xl mx-auto">
             {/* Testimonial 1 */}
-            <Card hover className="bg-gradient-to-br from-emerald-50 to-emerald-100 border border-emerald-200 shadow-lg">
+            <Card hover className="bg-gradient-to-br from-cyan-50 to-cyan-100 border border-emerald-200 shadow-lg">
               <CardBody className="px-6 py-8">
                 <div className="flex items-center mb-4">
-                  <div className="w-16 h-16 bg-emerald-500 rounded-full flex items-center justify-center text-white font-bold text-xl mr-4">
+                  <div className="w-16 h-16 bg-cyan-600 rounded-full flex items-center justify-center text-white font-bold text-xl mr-4">
                     SK
                   </div>
                   <div>
@@ -1322,17 +1329,17 @@ export default function ParentsPage() {
                 <p className="text-gray-700 italic mb-4">
                   "My son's confidence has grown tremendously at RSK. The teachers provide individual attention and the regular progress updates help me stay connected with his learning journey. Best school in Dehri!"
                 </p>
-                <div className="text-sm text-emerald-600 font-medium">
+                <div className="text-sm text-teal-600 font-medium">
                   "Excellent academic and personal development"
                 </div>
               </CardBody>
             </Card>
 
             {/* Testimonial 2 */}
-            <Card hover className="bg-gradient-to-br from-blue-50 to-blue-100 border border-blue-200 shadow-lg">
+            <Card hover className="bg-gradient-to-br from-sky-50 to-sky-100 border border-sky-200 shadow-lg">
               <CardBody className="px-6 py-8">
                 <div className="flex items-center mb-4">
-                  <div className="w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold text-xl mr-4">
+                  <div className="w-16 h-16 bg-cyan-500 rounded-full flex items-center justify-center text-white font-bold text-xl mr-4">
                     RG
                   </div>
                   <div>
@@ -1350,17 +1357,17 @@ export default function ParentsPage() {
                 <p className="text-gray-700 italic mb-4">
                   "The safety measures and caring environment at RSK give me complete peace of mind. My daughter loves going to school and has developed excellent values along with academic excellence."
                 </p>
-                <div className="text-sm text-blue-600 font-medium">
+                <div className="text-sm text-cyan-600 font-medium">
                   "Safe environment with quality education"
                 </div>
               </CardBody>
             </Card>
 
             {/* Testimonial 3 */}
-            <Card hover className="bg-gradient-to-br from-purple-50 to-purple-100 border border-purple-200 shadow-lg">
+            <Card hover className="bg-gradient-to-br from-cyan-50 to-cyan-100 border border-cyan-200 shadow-lg">
               <CardBody className="px-6 py-8">
                 <div className="flex items-center mb-4">
-                  <div className="w-16 h-16 bg-purple-500 rounded-full flex items-center justify-center text-white font-bold text-xl mr-4">
+                  <div className="w-16 h-16 bg-cyan-500 rounded-full flex items-center justify-center text-white font-bold text-xl mr-4">
                     MS
                   </div>
                   <div>
@@ -1378,7 +1385,7 @@ export default function ParentsPage() {
                 <p className="text-gray-700 italic mb-4">
                   "RSK has prepared my son excellently for board exams and future challenges. The co-curricular activities have made him well-rounded. Grateful for choosing RSK for his education."
                 </p>
-                <div className="text-sm text-purple-600 font-medium">
+                <div className="text-sm text-cyan-600 font-medium">
                   "Complete preparation for future success"
                 </div>
               </CardBody>
@@ -1388,12 +1395,12 @@ export default function ParentsPage() {
       </section>
 
       {/* Call to Action */}
-      <section className="py-12 sm:py-16 lg:py-20 bg-gradient-to-br from-emerald-900 via-emerald-800 to-green-900 text-white">
+      <section className="py-12 sm:py-16 lg:py-20 bg-gradient-to-br from-sky-950 via-teal-800 to-green-900 text-white">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold mb-6 leading-tight">
             Ready to Give Your Child the Best Future?
           </h2>
-          <p className="text-base sm:text-lg lg:text-xl text-emerald-100 mb-8 max-w-3xl mx-auto leading-relaxed">
+          <p className="text-base sm:text-lg lg:text-xl text-cyan-100 mb-8 max-w-3xl mx-auto leading-relaxed">
             Join the RSK family and watch your child excel academically, grow personally, and prepare for a bright future. 
             Schedule a visit to experience the RSK difference.
           </p>

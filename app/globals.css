@@ -1,43 +1,42 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@600;700;800&display=swap');
 @import "tailwindcss";
 
 /* ─── Design Tokens ─────────────────────────────────────── */
 :root {
-  --background: #f8f9fc;
-  --foreground: #0f1729;
+  --background: #ffffff;
+  --foreground: #082f49;
 
-  /* Brand Palette — Deep Navy + Gold */
-  --navy-950: #060d1f;
-  --navy-900: #0a1628;
-  --navy-800: #0f2040;
-  --navy-700: #162d5a;
-  --navy-600: #1e3a74;
-  --navy-500: #2a4f9e;
-  --navy-400: #4169c4;
-  --navy-300: #6b8dd6;
-  --navy-200: #a8bde8;
-  --navy-100: #dce6f7;
-  --navy-50:  #f0f4fb;
+  /* Brand Palette — Deep Ocean + Cyan */
+  --navy-950: #062033;
+  --navy-900: #082f49;
+  --navy-800: #0c4a6e;
+  --navy-700: #075985;
+  --navy-600: #0369a1;
+  --navy-500: #0284c7;
+  --navy-400: #0ea5e9;
+  --navy-300: #38bdf8;
+  --navy-200: #bae6fd;
+  --navy-100: #e0f2fe;
+  --navy-50:  #f0f9ff;
 
-  --gold-600:  #92680a;
-  --gold-500:  #b8850f;
-  --gold-400:  #d4a017;
-  --gold-300:  #e8c040;
-  --gold-200:  #f5da8a;
-  --gold-100:  #fdf3d0;
+  --gold-600:  #0e7490;
+  --gold-500:  #0891b2;
+  --gold-400:  #06b6d4;
+  --gold-300:  #22d3ee;
+  --gold-200:  #a5f3fc;
+  --gold-100:  #ecfeff;
 
   --surface: #ffffff;
-  --surface-2: #f4f6fb;
-  --border: #e2e8f5;
-  --text-primary: #0f1729;
-  --text-secondary: #4a5780;
-  --text-muted: #8a96b8;
+  --surface-2: #f0f9ff;
+  --border: #bae6fd;
+  --text-primary: #082f49;
+  --text-secondary: #0c4a6e;
+  --text-muted: #475569;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #07101f;
-    --foreground: #e8edf8;
+    --background: #ffffff;
+    --foreground: #082f49;
   }
 }
 
@@ -53,7 +52,7 @@ html {
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-family: var(--font-body), 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   line-height: 1.6;
@@ -67,7 +66,7 @@ textarea {
 
 /* ─── Typography ─────────────────────────────────────────── */
 .font-display {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: var(--font-display), 'Playfair Display', Georgia, serif;
 }
 
 /* ─── Animations ─────────────────────────────────────────── */

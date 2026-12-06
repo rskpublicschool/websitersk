@@ -3,7 +3,8 @@ import PhotoGalleryClient from './PhotoGalleryClient';
 
 export const metadata: Metadata = {
   title: "Photo Gallery",
-  description: "Browse through our collection of high-resolution photos from school events, activities, and campus life at RSK Public School.",
+  description: "Browse photos from school events, science exhibitions, sports, and campus life at RSK Public School, Dehri on Sone.",
+  alternates: { canonical: '/gallery/photos' },
 };
 
 export default function PhotoGalleryPage() {

@@ -3,7 +3,8 @@ import SectionTitle from '@/app/components/SectionTitle';
 
 export const metadata: Metadata = {
   title: "Video Gallery",
-  description: "Watch videos of school events, cultural programs, sports activities, and student performances.",
+  description: "Watch videos of school events, leadership messages, sports activities, and student performances at RSK Public School, Dehri on Sone.",
+  alternates: { canonical: '/gallery/videos' },
 };
 
 export default function VideoGalleryPage() {
@@ -127,18 +128,18 @@ export default function VideoGalleryPage() {
   ];
 
   const colorClasses: Record<string, string> = {
-    blue: 'from-blue-500 to-blue-600',
+    blue: 'from-cyan-500 to-cyan-600',
     green: 'from-green-500 to-green-600',
-    amber: 'from-amber-500 to-amber-600',
-    purple: 'from-purple-500 to-purple-600',
+    amber: 'from-cyan-600 to-cyan-700',
+    purple: 'from-cyan-500 to-cyan-600',
     red: 'from-red-500 to-red-600',
-    indigo: 'from-indigo-500 to-indigo-600'
+    indigo: 'from-cyan-600 to-cyan-700'
   };
 
   const totalVideos = videoCategories.reduce((sum, category) => sum + category.videos.length, 0);
 
   return (
-    <div className="min-h-screen bg-gray-50 py-16">
+    <div className="min-h-screen bg-sky-50/40 py-16">
       <div className="container mx-auto px-4">
         <SectionTitle centered subtitle="Watch authentic videos from RSK events, performances, and testimonials">
           Video Gallery - {totalVideos} Videos Available
@@ -215,7 +216,7 @@ export default function VideoGalleryPage() {
                   <div className="text-sm text-gray-600">Total Videos</div>
                 </div>
                 <div>
-                  <div className="text-2xl font-bold text-blue-600">{videoCategories.length}</div>
+                  <div className="text-2xl font-bold text-cyan-600">{videoCategories.length}</div>
                   <div className="text-sm text-gray-600">Categories</div>
                 </div>
                 <div>
@@ -223,7 +224,7 @@ export default function VideoGalleryPage() {
                   <div className="text-sm text-gray-600">Quality</div>
                 </div>
                 <div>
-                  <div className="text-2xl font-bold text-purple-600">Live</div>
+                  <div className="text-2xl font-bold text-cyan-600">Live</div>
                   <div className="text-sm text-gray-600">Available Now</div>
                 </div>
               </div>

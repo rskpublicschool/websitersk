@@ -5,8 +5,9 @@ import { Card, CardBody, CardHeader } from '@/app/components/Card';
 import Button from '@/app/components/Button';
 
 export const metadata: Metadata = {
-  title: "Fee Structure - Detailed Breakdown",
-  description: "Complete fee structure for all classes at RSK Public School. Transparent pricing with no hidden charges.",
+  title: "Fee Structure 2026-27 - Detailed Breakdown",
+  description: "Complete CBSE school fee structure for Play/Nursery to Class XII at RSK Public School, Dehri on Sone, Bihar. Transparent pricing.",
+  alternates: { canonical: '/admissions/fees' },
 };
 
 export default function FeeStructurePage() {
@@ -70,7 +71,7 @@ export default function FeeStructurePage() {
   ];
 
   return (
-    <div className="min-h-screen bg-gray-50 py-16">
+    <div className="min-h-screen bg-sky-50/40 py-16">
       <div className="container mx-auto px-4">
         <SectionTitle centered subtitle="Transparent 2026-27 tuition fee structure with no hidden charges">
           Monthly Fee Structure (2026-27)
@@ -78,20 +79,20 @@ export default function FeeStructurePage() {
 
         {/* Fee Overview */}
         <div className="max-w-6xl mx-auto mb-12">
-          <Card className="bg-gradient-to-r from-blue-600 to-indigo-700 text-white shadow-xl">
+          <Card className="bg-gradient-to-r from-cyan-600 to-cyan-800 text-white shadow-xl">
             <CardBody>
               <div className="grid md:grid-cols-3 gap-6 text-center">
                 <div>
                   <div className="text-3xl font-bold mb-2">₹1,080/mo</div>
-                  <div className="text-blue-100">Starting Tuition Fee (Play-Nursery)</div>
+                  <div className="text-sky-100">Starting Tuition Fee (Play-Nursery)</div>
                 </div>
                 <div>
                   <div className="text-3xl font-bold mb-2">₹2,580/mo</div>
-                  <div className="text-blue-100">Senior Secondary (XI-XII)</div>
+                  <div className="text-sky-100">Senior Secondary (XI-XII)</div>
                 </div>
                 <div>
                   <div className="text-3xl font-bold mb-2">100%</div>
-                  <div className="text-blue-100">Transparent Monthly Fees</div>
+                  <div className="text-sky-100">Transparent Monthly Fees</div>
                 </div>
               </div>
             </CardBody>
@@ -101,7 +102,7 @@ export default function FeeStructurePage() {
         {/* Detailed Fee Structure */}
         <div className="max-w-4xl mx-auto mb-12">
           <Card className="shadow-lg">
-            <CardHeader className="bg-gradient-to-r from-slate-900 to-blue-950 text-white">
+            <CardHeader className="bg-gradient-to-r from-slate-900 to-sky-950 text-white">
               <h3 className="text-2xl font-bold">Class-wise Monthly Tuition Fees (2026-27)</h3>
               <p className="text-slate-300 text-sm mt-1">Monthly tuition fees as per official RSK Public School schedule.</p>
             </CardHeader>
@@ -109,28 +110,28 @@ export default function FeeStructurePage() {
               <div className="overflow-x-auto">
                 <table className="w-full border-collapse">
                   <thead>
-                    <tr className="bg-blue-50/80 border-b-2 border-blue-200">
+                    <tr className="bg-sky-50/80 border-b-2 border-sky-200">
                       <th className="text-left py-4 px-6 font-bold text-slate-800 text-base">Classes / Standard</th>
-                      <th className="text-right py-4 px-6 font-bold text-emerald-700 text-base">Monthly Fee</th>
-                      <th className="text-right py-4 px-6 font-bold text-blue-900 text-base">Fee During Admission</th>
+                      <th className="text-right py-4 px-6 font-bold text-teal-700 text-base">Monthly Fee</th>
+                      <th className="text-right py-4 px-6 font-bold text-sky-900 text-base">Fee During Admission</th>
                     </tr>
                   </thead>
                   <tbody>
                     {feeStructure.map((fee, index) => (
-                      <tr key={index} className={`border-b border-gray-100 hover:bg-blue-50/50 transition-colors ${index % 2 === 0 ? 'bg-white' : 'bg-slate-50/50'}`}>
+                      <tr key={index} className={`border-b border-gray-100 hover:bg-sky-50/50 transition-colors ${index % 2 === 0 ? 'bg-white' : 'bg-slate-50/50'}`}>
                         <td className="py-4 px-6 font-semibold text-gray-900">{fee.class}</td>
-                        <td className="py-4 px-6 text-right font-extrabold text-emerald-600 text-lg">₹{fee.monthlyFee.toLocaleString('en-IN')}/month</td>
-                        <td className="py-4 px-6 text-right font-extrabold text-blue-900 text-lg">₹{fee.totalFee.toLocaleString('en-IN')}</td>
+                        <td className="py-4 px-6 text-right font-extrabold text-teal-600 text-lg">₹{fee.monthlyFee.toLocaleString('en-IN')}/month</td>
+                        <td className="py-4 px-6 text-right font-extrabold text-sky-900 text-lg">₹{fee.totalFee.toLocaleString('en-IN')}</td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
               </div>
-              <div className="p-6 bg-amber-50 border-t border-amber-200">
-                <h4 className="font-semibold text-amber-800 mb-2 flex items-center gap-2">
+              <div className="p-6 bg-sky-50 border-t border-sky-200">
+                <h4 className="font-semibold text-sky-900 mb-2 flex items-center gap-2">
                   <span>📌</span> Important Notes:
                 </h4>
-                <ul className="text-amber-700 text-sm space-y-1">
+                <ul className="text-cyan-800 text-sm space-y-1">
                   <li>• Monthly tuition fees are to be paid by the 10th of each month.</li>
                   <li>• No annual fee or extra hidden administrative charges.</li>
                   <li>• For admission inquiries or online payment assistance, contact the school office.</li>
@@ -150,10 +151,10 @@ export default function FeeStructurePage() {
             <CardBody>
               <div className="grid md:grid-cols-2 gap-6">
                 {additionalFees.map((service, index) => (
-                  <div key={index} className="flex items-start gap-4 p-4 border border-gray-200 rounded-lg hover:border-blue-300 transition-colors">
+                  <div key={index} className="flex items-start gap-4 p-4 border border-gray-200 rounded-lg hover:border-sky-300 transition-colors">
                     <div className="flex-shrink-0">
-                      <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
-                        <svg className="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <div className="w-12 h-12 bg-sky-100 rounded-lg flex items-center justify-center">
+                        <svg className="w-6 h-6 text-cyan-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1" />
                         </svg>
                       </div>
@@ -161,7 +162,7 @@ export default function FeeStructurePage() {
                     <div className="flex-grow">
                       <h4 className="font-semibold text-gray-900 mb-1">{service.service}</h4>
                       <p className="text-gray-600 text-sm mb-2">{service.description}</p>
-                      <div className="font-bold text-blue-600">{service.fee}</div>
+                      <div className="font-bold text-cyan-600">{service.fee}</div>
                     </div>
                   </div>
                 ))}
@@ -180,7 +181,7 @@ export default function FeeStructurePage() {
             <CardBody>
               <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
                 {paymentMethods.map((method, index) => (
-                  <div key={index} className="text-center p-6 border border-gray-200 rounded-lg hover:border-blue-300 hover:shadow-md transition-all">
+                  <div key={index} className="text-center p-6 border border-gray-200 rounded-lg hover:border-sky-300 hover:shadow-md transition-all">
                     <div className="text-4xl mb-4">{method.icon}</div>
                     <h4 className="font-semibold text-gray-900 mb-3">{method.method}</h4>
                     <p className="text-gray-600 text-sm">{method.description}</p>
@@ -204,17 +205,17 @@ export default function FeeStructurePage() {
                     <span className="font-medium text-gray-900">Admission Fee</span>
                     <span className="text-green-700 font-semibold">At the time of admission</span>
                   </div>
-                  <div className="flex justify-between items-center p-3 bg-blue-50 rounded-lg">
+                  <div className="flex justify-between items-center p-3 bg-sky-50 rounded-lg">
                     <span className="font-medium text-gray-900">Annual Fee</span>
-                    <span className="text-blue-700 font-semibold">April (or in installments)</span>
+                    <span className="text-cyan-700 font-semibold">April (or in installments)</span>
                   </div>
-                  <div className="flex justify-between items-center p-3 bg-purple-50 rounded-lg">
+                  <div className="flex justify-between items-center p-3 bg-cyan-50 rounded-lg">
                     <span className="font-medium text-gray-900">Monthly Fee</span>
-                    <span className="text-purple-700 font-semibold">By 10th of each month</span>
+                    <span className="text-cyan-700 font-semibold">By 10th of each month</span>
                   </div>
-                  <div className="flex justify-between items-center p-3 bg-amber-50 rounded-lg">
+                  <div className="flex justify-between items-center p-3 bg-sky-50 rounded-lg">
                     <span className="font-medium text-gray-900">Exam Fee</span>
-                    <span className="text-amber-700 font-semibold">Before each examination</span>
+                    <span className="text-cyan-800 font-semibold">Before each examination</span>
                   </div>
                 </div>
               </CardBody>
@@ -230,17 +231,17 @@ export default function FeeStructurePage() {
                     <h4 className="font-semibold text-green-800 mb-2">Sibling Discount</h4>
                     <p className="text-green-700 text-sm">10% discount on monthly fees for second child onwards</p>
                   </div>
-                  <div className="p-4 border-l-4 border-blue-500 bg-blue-50">
-                    <h4 className="font-semibold text-blue-800 mb-2">Merit Scholarship</h4>
-                    <p className="text-blue-700 text-sm">Up to 30% fee waiver for academically excellent students</p>
+                  <div className="p-4 border-l-4 border-cyan-500 bg-sky-50">
+                    <h4 className="font-semibold text-sky-800 mb-2">Merit Scholarship</h4>
+                    <p className="text-cyan-700 text-sm">Up to 30% fee waiver for academically excellent students</p>
                   </div>
-                  <div className="p-4 border-l-4 border-purple-500 bg-purple-50">
-                    <h4 className="font-semibold text-purple-800 mb-2">Staff Ward</h4>
-                    <p className="text-purple-700 text-sm">Special concessions for children of school staff</p>
+                  <div className="p-4 border-l-4 border-cyan-500 bg-cyan-50">
+                    <h4 className="font-semibold text-sky-800 mb-2">Staff Ward</h4>
+                    <p className="text-cyan-700 text-sm">Special concessions for children of school staff</p>
                   </div>
-                  <div className="p-4 border-l-4 border-amber-500 bg-amber-50">
-                    <h4 className="font-semibold text-amber-800 mb-2">Financial Assistance</h4>
-                    <p className="text-amber-700 text-sm">Need-based support for economically weaker sections</p>
+                  <div className="p-4 border-l-4 border-cyan-600 bg-sky-50">
+                    <h4 className="font-semibold text-sky-900 mb-2">Financial Assistance</h4>
+                    <p className="text-cyan-800 text-sm">Need-based support for economically weaker sections</p>
                   </div>
                 </div>
               </CardBody>

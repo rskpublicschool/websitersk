@@ -1,10 +1,12 @@
 import { SchoolInfo, NavItem, InfrastructureDetail, DocumentItem } from '../types/index';
 
+export const SITE_URL = 'https://www.rskpublicschool.com';
+
 export const schoolInfo: SchoolInfo = {
   name: "RSK Public School",
   affiliationNo: "331083",
   schoolCode: "66831",
-  address: "Bastipur, Dehri, Bihar",
+  address: "Bastipur, Dehri on Sone, Rohtas, Bihar",
   pinCode: "821305",
   directorName: "Shri Anand Singh",
   principalName: "Shri Raj Narayan Singh",
@@ -26,6 +28,10 @@ export const navigationItems: NavItem[] = [
   {
     label: "Academics",
     href: "/academics"
+  },
+  {
+    label: "Students Achievements",
+    href: "/students-achievements"
   },
   {
     label: "Admission",

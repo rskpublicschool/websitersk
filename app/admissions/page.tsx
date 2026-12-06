@@ -5,13 +5,14 @@ import { Card, CardBody, CardHeader } from '@/app/components/Card';
 import Button from '@/app/components/Button';
 
 export const metadata: Metadata = {
-  title: "Admissions - Apply Now",
-  description: "Admission information, process, fee structure, and application form for RSK Public School. Limited seats available.",
+  title: "Admissions 2026-27 - Apply Now",
+  description: "Admission information, process, fee structure, and online application for RSK Public School, Bastipur, Dehri on Sone (CBSE Affiliation No. 331083).",
+  alternates: { canonical: '/admissions' },
 };
 
 export default function AdmissionsPage() {
   return (
-    <div className="min-h-screen bg-gray-50 py-16">
+    <div className="min-h-screen bg-sky-50/40 py-16">
       <div className="container mx-auto px-4">
         <SectionTitle centered subtitle="Join our community of learners and leaders">
           Admissions 2026-27
@@ -48,7 +49,7 @@ export default function AdmissionsPage() {
               <div className="space-y-6">
                 <div className="flex gap-4">
                   <div className="flex-shrink-0">
-                    <div className="w-12 h-12 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold text-lg">
+                    <div className="w-12 h-12 bg-cyan-600 text-white rounded-full flex items-center justify-center font-bold text-lg">
                       1
                     </div>
                   </div>
@@ -63,7 +64,7 @@ export default function AdmissionsPage() {
 
                 <div className="flex gap-4">
                   <div className="flex-shrink-0">
-                    <div className="w-12 h-12 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold text-lg">
+                    <div className="w-12 h-12 bg-cyan-600 text-white rounded-full flex items-center justify-center font-bold text-lg">
                       2
                     </div>
                   </div>
@@ -85,7 +86,7 @@ export default function AdmissionsPage() {
 
                 <div className="flex gap-4">
                   <div className="flex-shrink-0">
-                    <div className="w-12 h-12 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold text-lg">
+                    <div className="w-12 h-12 bg-cyan-600 text-white rounded-full flex items-center justify-center font-bold text-lg">
                       3
                     </div>
                   </div>
@@ -100,7 +101,7 @@ export default function AdmissionsPage() {
 
                 <div className="flex gap-4">
                   <div className="flex-shrink-0">
-                    <div className="w-12 h-12 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold text-lg">
+                    <div className="w-12 h-12 bg-cyan-600 text-white rounded-full flex items-center justify-center font-bold text-lg">
                       4
                     </div>
                   </div>
@@ -124,8 +125,8 @@ export default function AdmissionsPage() {
             </CardHeader>
             <CardBody>
               <div className="grid md:grid-cols-2 gap-6">
-                <div className="flex items-start gap-4 p-4 bg-blue-50 rounded-lg">
-                  <svg className="w-6 h-6 text-blue-600 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div className="flex items-start gap-4 p-4 bg-sky-50 rounded-lg">
+                  <svg className="w-6 h-6 text-cyan-600 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                   </svg>
                   <div>
@@ -133,8 +134,8 @@ export default function AdmissionsPage() {
                     <p className="text-gray-700">Open Now</p>
                   </div>
                 </div>
-                <div className="flex items-start gap-4 p-4 bg-amber-50 rounded-lg">
-                  <svg className="w-6 h-6 text-amber-600 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div className="flex items-start gap-4 p-4 bg-sky-50 rounded-lg">
+                  <svg className="w-6 h-6 text-cyan-700 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
                   </svg>
                   <div>
@@ -142,8 +143,8 @@ export default function AdmissionsPage() {
                     <p className="text-gray-700">As per schedule</p>
                   </div>
                 </div>
-                <div className="flex items-start gap-4 p-4 bg-purple-50 rounded-lg">
-                  <svg className="w-6 h-6 text-purple-600 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div className="flex items-start gap-4 p-4 bg-cyan-50 rounded-lg">
+                  <svg className="w-6 h-6 text-cyan-600 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                   </svg>
                   <div>
@@ -190,11 +191,11 @@ export default function AdmissionsPage() {
           </Card>
 
           {/* CTA */}
-          <div className="text-center bg-gradient-to-br from-blue-900 via-blue-800 to-indigo-900 text-white rounded-xl p-10">
+          <div className="text-center bg-gradient-to-br from-sky-900 via-sky-800 to-sky-950 text-white rounded-xl p-10">
             <h3 className="text-2xl md:text-3xl font-bold mb-4">
               Ready to Begin Your Child's Journey?
             </h3>
-            <p className="text-lg text-blue-100 mb-8 max-w-2xl mx-auto">
+            <p className="text-lg text-sky-100 mb-8 max-w-2xl mx-auto">
               Don't miss the opportunity. Apply now and secure your child's future with quality education.
             </p>
             <Button href="/admissions/apply" variant="secondary" size="lg">

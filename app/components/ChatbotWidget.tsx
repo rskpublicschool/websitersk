@@ -5,16 +5,16 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 /* ── Shared with page theme tokens (keep in sync, or move to a
    shared /lib/theme.ts and import in both places) ── */
 const T = {
-  ink: '#142822',
-  ink2: '#1c362d',
-  paper: '#f5f6f0',
-  paperAlt: '#eeeadd',
-  brass: '#a9832f',
-  brassLight: '#d9b869',
-  maroon: '#7a2333',
-  sage: '#4f7161',
-  inkMuted: '#5b6b60',
-  line: '#ddd6c4',
+  ink: '#082f49',
+  ink2: '#0c4a6e',
+  paper: '#ffffff',
+  paperAlt: '#f0f9ff',
+  brass: '#0e7490',
+  brassLight: '#22d3ee',
+  maroon: '#0284c7',
+  sage: '#0d9488',
+  inkMuted: '#475569',
+  line: '#bae6fd',
 };
 
 const FONT_DISPLAY = "var(--font-display, 'Newsreader', ui-serif, Georgia, serif)";
@@ -98,9 +98,8 @@ function MenuBtn({
   );
 }
 
-export default function ChatbotWidget() {
-  const [mounted, setMounted] = useState(false);
-  const [isOpen, setIsOpen] = useState(false);
+export default function ChatbotWidget({ defaultOpen = false }: { defaultOpen?: boolean } = {}) {
+  const [isOpen, setIsOpen] = useState(defaultOpen);
   const [language, setLanguage] = useState<'en' | 'hi' | null>(null);
   const [messages, setMessages] = useState<ChatMessage[]>([
     { id: 'msg-1', sender: 'bot', text: 'Please choose your language / नमस्ते, अपनी भाषा चुनें:', type: 'language' },
@@ -108,13 +107,6 @@ export default function ChatbotWidget() {
   const [phoneInput, setPhoneInput] = useState('');
   const endRef = useRef<HTMLDivElement>(null);
   const isHi = language === 'hi';
-
-  // Defer auto-open so the widget never blocks first paint / LCP.
-  useEffect(() => {
-    setMounted(true);
-    const t = setTimeout(() => setIsOpen(true), 1200);
-    return () => clearTimeout(t);
-  }, []);
 
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -232,10 +224,8 @@ export default function ChatbotWidget() {
     setMessages([{ id: `m-${Date.now()}`, sender: 'bot', type: 'language', text: 'Please choose your language / नमस्ते, अपनी भाषा चुनें:' }]);
   }, []);
 
-  if (!mounted) return null; // skip SSR/hydration cost until after first paint
-
   return (
-    <div className="fixed bottom-20 right-4 z-40 flex flex-col items-end">
+    <div className="fixed bottom-24 right-4 z-[60] flex flex-col items-end">
       {isOpen && (
         <div
           className="relative w-[300px] sm:w-[340px] h-[430px] sm:h-[470px] rounded-xl shadow-2xl flex flex-col overflow-hidden mb-2.5"
@@ -249,7 +239,7 @@ export default function ChatbotWidget() {
             <div className="flex items-center gap-2 min-w-0">
               <div
                 className="relative w-7 h-7 rounded-full flex items-center justify-center shrink-0 text-[11px] font-bold"
-                style={{ background: T.brass, color: T.ink, fontFamily: FONT_MONO }}
+                style={{ background: T.brassLight, color: T.ink, fontFamily: FONT_MONO }}
               >
                 RSK
                 <span
@@ -258,19 +248,19 @@ export default function ChatbotWidget() {
                 />
               </div>
               <div className="min-w-0">
-                <h3 className="text-[11px] font-semibold leading-tight truncate" style={{ fontFamily: FONT_DISPLAY }}>
+                <p className="text-[11px] font-semibold leading-tight truncate" style={{ fontFamily: FONT_DISPLAY }}>
                   RSK Public School, Dehri
-                </h3>
+                </p>
                 <p className="text-[9px] font-medium" style={{ color: T.brassLight }}>
                   Online • School Assistant
                 </p>
               </div>
             </div>
             <div className="flex items-center gap-1 shrink-0">
-              <button onClick={handleRestart} title="Restart Chat" className="w-6 h-6 bg-white/10 hover:bg-white/20 rounded-full text-[10px]">
+              <button onClick={handleRestart} title="Restart Chat" aria-label="Restart Chat" className="w-7 h-7 bg-white/10 hover:bg-white/20 rounded-full text-[10px]">
                 🔄
               </button>
-              <button onClick={() => setIsOpen(false)} title="Minimize" className="w-6 h-6 bg-white/10 hover:bg-white/20 rounded-full text-[10px]">
+              <button onClick={() => setIsOpen(false)} title="Minimize" aria-label="Minimize Chat" className="w-7 h-7 bg-white/10 hover:bg-white/20 rounded-full text-[10px]">
                 ✖
               </button>
             </div>

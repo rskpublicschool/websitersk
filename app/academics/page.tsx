@@ -1,7 +1,14 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import Button from '../components/Button';
 import SectionTitle from '../components/SectionTitle';
 import { Card, CardBody } from '../components/Card';
+
+export const metadata: Metadata = {
+  title: 'CBSE Academics & Curriculum',
+  description: 'Explore CBSE academics, student life, science & computer labs, and co-curricular clubs at RSK Public School, Dehri on Sone, Bihar.',
+  alternates: { canonical: '/academics' },
+};
 
 export default function StudentsPage() {
   return (
@@ -16,15 +23,15 @@ export default function StudentsPage() {
             className="w-full h-full object-cover"
           />
           {/* Enhanced gradient overlay */}
-          <div className="absolute inset-0 bg-gradient-to-br from-purple-900/80 via-blue-900/70 to-indigo-900/80"></div>
+          <div className="absolute inset-0 bg-gradient-to-br from-sky-900/80 via-sky-900/70 to-sky-950/80"></div>
           <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent"></div>
         </div>
         
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 lg:py-24 relative z-10">
           <div className="max-w-5xl mx-auto text-center">
             {/* Badge */}
-            <div className="inline-block mb-6 px-6 py-3 bg-gradient-to-r from-purple-500/20 to-blue-500/20 backdrop-blur-md rounded-full border border-purple-300/40 shadow-lg">
-              <span className="text-sm sm:text-base font-semibold text-purple-100">Where Dreams Take Flight • 1200+ Happy Students</span>
+            <div className="inline-block mb-6 px-6 py-3 bg-gradient-to-r from-cyan-500/20 to-cyan-500/20 backdrop-blur-md rounded-full border border-cyan-300/40 shadow-lg">
+              <span className="text-sm sm:text-base font-semibold text-cyan-100">Where Dreams Take Flight • 1200+ Happy Students</span>
             </div>
             
             {/* Main Heading */}
@@ -39,7 +46,7 @@ export default function StudentsPage() {
             
             {/* Primary Action Button */}
             <div className="flex justify-center items-center mb-12">
-              <Link href="/contact" className="px-10 py-5 bg-gradient-to-r from-purple-500 to-blue-600 hover:from-purple-600 hover:to-blue-700 text-white font-bold rounded-xl shadow-xl hover:shadow-2xl transform hover:scale-105 transition-all duration-300 flex items-center justify-center group">
+              <Link href="/contact" className="px-10 py-5 bg-gradient-to-r from-cyan-500 to-cyan-600 hover:from-cyan-600 hover:to-cyan-700 text-white font-bold rounded-xl shadow-xl hover:shadow-2xl transform hover:scale-105 transition-all duration-300 flex items-center justify-center group">
                 <svg className="w-6 h-6 mr-3 group-hover:rotate-12 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
                 </svg>
@@ -78,7 +85,7 @@ export default function StudentsPage() {
       </section>
 
       {/* Fun Activities & Events */}
-      <section className="py-12 sm:py-16 lg:py-20 bg-gray-50">
+      <section className="py-12 sm:py-16 lg:py-20 bg-sky-50/40">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <SectionTitle centered subtitle="Every day is an adventure filled with exciting activities and events">
             Fun Activities & Events
@@ -108,7 +115,7 @@ export default function StudentsPage() {
               </CardBody>
             </Card>
 
-            <Card hover className="bg-gradient-to-br from-blue-50 to-cyan-100 border border-blue-200 hover:shadow-lg transition-all duration-300">
+            <Card hover className="bg-gradient-to-br from-sky-50 to-cyan-100 border border-sky-200 hover:shadow-lg transition-all duration-300">
               <CardBody className="p-6">
                 <div className="mb-4">
                   <img 
@@ -118,7 +125,7 @@ export default function StudentsPage() {
                   />
                 </div>
                 <div className="text-center">
-                  <div className="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center mx-auto mb-3 shadow-lg">
+                  <div className="w-12 h-12 bg-cyan-500 rounded-full flex items-center justify-center mx-auto mb-3 shadow-lg">
                     <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 7.172V5L8 4z" />
                     </svg>
@@ -154,7 +161,7 @@ export default function StudentsPage() {
               </CardBody>
             </Card>
 
-            <Card hover className="bg-gradient-to-br from-green-50 to-emerald-100 border border-green-200 hover:shadow-lg transition-all duration-300">
+            <Card hover className="bg-gradient-to-br from-green-50 to-cyan-100 border border-green-200 hover:shadow-lg transition-all duration-300">
               <CardBody className="p-6">
                 <div className="mb-4">
                   <img 
@@ -177,7 +184,7 @@ export default function StudentsPage() {
               </CardBody>
             </Card>
 
-            <Card hover className="bg-gradient-to-br from-yellow-50 to-amber-100 border border-yellow-200 hover:shadow-lg transition-all duration-300">
+            <Card hover className="bg-gradient-to-br from-yellow-50 to-sky-100 border border-yellow-200 hover:shadow-lg transition-all duration-300">
               <CardBody className="p-6">
                 <div className="mb-4">
                   <img 
@@ -200,7 +207,7 @@ export default function StudentsPage() {
               </CardBody>
             </Card>
 
-            <Card hover className="bg-gradient-to-br from-emerald-50 to-green-100 border border-emerald-200 hover:shadow-lg transition-all duration-300">
+            <Card hover className="bg-gradient-to-br from-cyan-50 to-green-100 border border-emerald-200 hover:shadow-lg transition-all duration-300">
               <CardBody className="p-6">
                 <div className="mb-4">
                   <img 
@@ -210,7 +217,7 @@ export default function StudentsPage() {
                   />
                 </div>
                 <div className="text-center">
-                  <div className="w-12 h-12 bg-emerald-500 rounded-full flex items-center justify-center mx-auto mb-3 shadow-lg">
+                  <div className="w-12 h-12 bg-cyan-600 rounded-full flex items-center justify-center mx-auto mb-3 shadow-lg">
                     <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
                     </svg>
@@ -223,7 +230,7 @@ export default function StudentsPage() {
               </CardBody>
             </Card>
 
-            <Card hover className="bg-gradient-to-br from-indigo-50 to-blue-100 border border-indigo-200 hover:shadow-lg transition-all duration-300">
+            <Card hover className="bg-gradient-to-br from-cyan-50 to-sky-100 border border-cyan-200 hover:shadow-lg transition-all duration-300">
               <CardBody className="p-6">
                 <div className="mb-4">
                   <img 
@@ -233,7 +240,7 @@ export default function StudentsPage() {
                   />
                 </div>
                 <div className="text-center">
-                  <div className="w-12 h-12 bg-indigo-500 rounded-full flex items-center justify-center mx-auto mb-3 shadow-lg">
+                  <div className="w-12 h-12 bg-cyan-600 rounded-full flex items-center justify-center mx-auto mb-3 shadow-lg">
                     <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
                     </svg>
@@ -246,7 +253,7 @@ export default function StudentsPage() {
               </CardBody>
             </Card>
 
-            <Card hover className="bg-gradient-to-br from-purple-50 to-pink-100 border border-purple-200 hover:shadow-lg transition-all duration-300">
+            <Card hover className="bg-gradient-to-br from-cyan-50 to-pink-100 border border-cyan-200 hover:shadow-lg transition-all duration-300">
               <CardBody className="p-6">
                 <div className="mb-4">
                   <img 
@@ -256,7 +263,7 @@ export default function StudentsPage() {
                   />
                 </div>
                 <div className="text-center">
-                  <div className="w-12 h-12 bg-purple-500 rounded-full flex items-center justify-center mx-auto mb-3 shadow-lg">
+                  <div className="w-12 h-12 bg-cyan-500 rounded-full flex items-center justify-center mx-auto mb-3 shadow-lg">
                     <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
                     </svg>
@@ -292,7 +299,7 @@ export default function StudentsPage() {
               </CardBody>
             </Card>
 
-            <Card hover className="bg-gradient-to-br from-amber-50 to-orange-100 border border-amber-200 hover:shadow-lg transition-all duration-300">
+            <Card hover className="bg-gradient-to-br from-sky-50 to-orange-100 border border-sky-200 hover:shadow-lg transition-all duration-300">
               <CardBody className="p-6">
                 <div className="mb-4">
                   <img 
@@ -302,7 +309,7 @@ export default function StudentsPage() {
                   />
                 </div>
                 <div className="text-center">
-                  <div className="w-12 h-12 bg-amber-500 rounded-full flex items-center justify-center mx-auto mb-3 shadow-lg">
+                  <div className="w-12 h-12 bg-cyan-600 rounded-full flex items-center justify-center mx-auto mb-3 shadow-lg">
                     <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
@@ -339,7 +346,7 @@ export default function StudentsPage() {
               </CardBody>
             </Card>
 
-            <Card hover className="bg-gradient-to-br from-violet-50 to-purple-100 border border-violet-200 hover:shadow-lg transition-all duration-300">
+            <Card hover className="bg-gradient-to-br from-violet-50 to-cyan-100 border border-violet-200 hover:shadow-lg transition-all duration-300">
               <CardBody className="p-6">
                 <div className="mb-4">
               <img 
@@ -366,7 +373,7 @@ export default function StudentsPage() {
       </section>
 
       {/* Student Exhibitions & Project Demonstrations */}
-      <section className="py-12 sm:py-16 lg:py-20 bg-gradient-to-br from-gray-50 to-blue-50">
+      <section className="py-12 sm:py-16 lg:py-20 bg-gradient-to-br from-gray-50 to-sky-50">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <SectionTitle centered subtitle="Witness our students' creativity, innovation, and academic excellence through their amazing projects">
             Student Exhibitions & Projects
@@ -535,7 +542,7 @@ export default function StudentsPage() {
                 </div>
               </div>
               
-              <div className="bg-gradient-to-br from-purple-100 to-violet-100 rounded-xl overflow-hidden shadow-lg border border-purple-200 w-full max-w-[280px]">
+              <div className="bg-gradient-to-br from-cyan-100 to-violet-100 rounded-xl overflow-hidden shadow-lg border border-cyan-200 w-full max-w-[280px]">
                 <div className="aspect-[9/16] bg-slate-900 flex items-center justify-center">
                   <video 
                     className="w-full h-full object-contain bg-black" 
@@ -555,10 +562,10 @@ export default function StudentsPage() {
 
           {/* Written Testimonials */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 lg:gap-10 max-w-7xl mx-auto">
-            <Card hover className="bg-gradient-to-br from-purple-50 to-pink-100 border border-purple-200 shadow-lg">
+            <Card hover className="bg-gradient-to-br from-cyan-50 to-pink-100 border border-cyan-200 shadow-lg">
               <CardBody className="px-6 py-8">
                 <div className="flex items-center mb-4">
-                  <div className="w-16 h-16 bg-purple-500 rounded-full flex items-center justify-center text-white font-bold text-xl mr-4">
+                  <div className="w-16 h-16 bg-cyan-500 rounded-full flex items-center justify-center text-white font-bold text-xl mr-4">
                     AS
                   </div>
                   <div>
@@ -576,16 +583,16 @@ export default function StudentsPage() {
                 <p className="text-gray-700 italic mb-4">
                   "RSK is not just a school, it's my second home! The teachers are super cool and always help us. I love the science lab experiments and playing cricket with my friends during breaks."
                 </p>
-                <div className="text-sm text-purple-600 font-medium">
+                <div className="text-sm text-cyan-600 font-medium">
                   "Best school ever! 🚀"
                 </div>
               </CardBody>
             </Card>
 
-            <Card hover className="bg-gradient-to-br from-blue-50 to-cyan-100 border border-blue-200 shadow-lg">
+            <Card hover className="bg-gradient-to-br from-sky-50 to-cyan-100 border border-sky-200 shadow-lg">
               <CardBody className="px-6 py-8">
                 <div className="flex items-center mb-4">
-                  <div className="w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold text-xl mr-4">
+                  <div className="w-16 h-16 bg-cyan-500 rounded-full flex items-center justify-center text-white font-bold text-xl mr-4">
                     PG
                   </div>
                   <div>
@@ -603,13 +610,13 @@ export default function StudentsPage() {
                 <p className="text-gray-700 italic mb-4">
                   "I've been at RSK for 6 years and it's been amazing! The annual day performances, dance competitions, and art exhibitions have helped me discover my passion for creative arts."
                 </p>
-                <div className="text-sm text-blue-600 font-medium">
+                <div className="text-sm text-cyan-600 font-medium">
                   "Dreams come true here! ✨"
                 </div>
               </CardBody>
             </Card>
 
-            <Card hover className="bg-gradient-to-br from-green-50 to-emerald-100 border border-green-200 shadow-lg">
+            <Card hover className="bg-gradient-to-br from-green-50 to-cyan-100 border border-green-200 shadow-lg">
               <CardBody className="px-6 py-8">
                 <div className="flex items-center mb-4">
                   <div className="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center text-white font-bold text-xl mr-4">
@@ -640,14 +647,14 @@ export default function StudentsPage() {
       </section>
 
       {/* Clubs & Societies */}
-      <section className="py-12 sm:py-16 lg:py-20 bg-gradient-to-br from-indigo-900 via-purple-900 to-pink-900 text-white">
+      <section className="py-12 sm:py-16 lg:py-20 bg-gradient-to-br from-sky-950 via-sky-900 to-cyan-900 text-white">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <SectionTitle centered subtitle="Join exciting clubs and societies to explore your interests and make new friends" className="text-white">
             Clubs & Societies
           </SectionTitle>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto">
-            <Card className="bg-white/10 backdrop-blur-md border border-white/20 hover:bg-white/15 transition-all duration-300">
+            <Card className="!bg-white/10 backdrop-blur-md !border-white/20 text-white hover:!bg-white/15 transition-all duration-300">
               <CardBody className="text-center px-4 py-6">
                 <div className="w-16 h-16 bg-red-500 rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg">
                   <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -655,27 +662,27 @@ export default function StudentsPage() {
                   </svg>
                 </div>
                 <h3 className="text-lg font-bold mb-3">Debate Club</h3>
-                <p className="text-sm text-slate-300">
+                <p className="text-sm text-sky-100">
                   Improve your speaking skills and confidence through exciting debates and discussions.
                 </p>
               </CardBody>
             </Card>
 
-            <Card className="bg-white/10 backdrop-blur-md border border-white/20 hover:bg-white/15 transition-all duration-300">
+            <Card className="!bg-white/10 backdrop-blur-md !border-white/20 text-white hover:!bg-white/15 transition-all duration-300">
               <CardBody className="text-center px-4 py-6">
-                <div className="w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg">
+                <div className="w-16 h-16 bg-cyan-500 rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg">
                   <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 7.172V5L8 4z" />
                   </svg>
                 </div>
                 <h3 className="text-lg font-bold mb-3">Science Club</h3>
-                <p className="text-sm text-slate-300">
+                <p className="text-sm text-sky-100">
                   Conduct cool experiments and explore the fascinating world of science and technology.
                 </p>
               </CardBody>
             </Card>
 
-            <Card className="bg-white/10 backdrop-blur-md border border-white/20 hover:bg-white/15 transition-all duration-300">
+            <Card className="!bg-white/10 backdrop-blur-md !border-white/20 text-white hover:!bg-white/15 transition-all duration-300">
               <CardBody className="text-center px-4 py-6">
                 <div className="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg">
                   <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -683,27 +690,27 @@ export default function StudentsPage() {
                   </svg>
                 </div>
                 <h3 className="text-lg font-bold mb-3">Music Club</h3>
-                <p className="text-sm text-slate-300">
+                <p className="text-sm text-sky-100">
                   Comprehensive music education with instruments, vocal training, choir participation, and regular performances in school concerts and cultural events.
                 </p>
               </CardBody>
             </Card>
 
-            <Card className="bg-white/10 backdrop-blur-md border border-white/20 hover:bg-white/15 transition-all duration-300">
+            <Card className="!bg-white/10 backdrop-blur-md !border-white/20 text-white hover:!bg-white/15 transition-all duration-300">
               <CardBody className="text-center px-4 py-6">
-                <div className="w-16 h-16 bg-purple-500 rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg">
+                <div className="w-16 h-16 bg-cyan-500 rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg">
                   <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
                   </svg>
                 </div>
                 <h3 className="text-lg font-bold mb-3">Art Club</h3>
-                <p className="text-sm text-slate-300">
+                <p className="text-sm text-sky-100">
                   Express your creativity through painting, drawing, and various art forms and exhibitions.
                 </p>
               </CardBody>
             </Card>
 
-            <Card className="bg-white/10 backdrop-blur-md border border-white/20 hover:bg-white/15 transition-all duration-300">
+            <Card className="!bg-white/10 backdrop-blur-md !border-white/20 text-white hover:!bg-white/15 transition-all duration-300">
               <CardBody className="text-center px-4 py-6">
                 <div className="w-16 h-16 bg-yellow-500 rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg">
                   <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -711,13 +718,13 @@ export default function StudentsPage() {
                   </svg>
                 </div>
                 <h3 className="text-lg font-bold mb-3">Robotics Club</h3>
-                <p className="text-sm text-slate-300">
+                <p className="text-sm text-sky-100">
                   Build robots, learn programming, and participate in exciting robotics competitions.
                 </p>
               </CardBody>
             </Card>
 
-            <Card className="bg-white/10 backdrop-blur-md border border-white/20 hover:bg-white/15 transition-all duration-300">
+            <Card className="!bg-white/10 backdrop-blur-md !border-white/20 text-white hover:!bg-white/15 transition-all duration-300">
               <CardBody className="text-center px-4 py-6">
                 <div className="w-16 h-16 bg-pink-500 rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg">
                   <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -725,13 +732,13 @@ export default function StudentsPage() {
                   </svg>
                 </div>
                 <h3 className="text-lg font-bold mb-3">Drama Club</h3>
-                <p className="text-sm text-slate-300">
+                <p className="text-sm text-sky-100">
                   Act in plays, develop stage presence, and showcase your dramatic talents in performances.
                 </p>
               </CardBody>
             </Card>
 
-            <Card className="bg-white/10 backdrop-blur-md border border-white/20 hover:bg-white/15 transition-all duration-300">
+            <Card className="!bg-white/10 backdrop-blur-md !border-white/20 text-white hover:!bg-white/15 transition-all duration-300">
               <CardBody className="text-center px-4 py-6">
                 <div className="w-16 h-16 bg-orange-500 rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg">
                   <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -739,13 +746,13 @@ export default function StudentsPage() {
                   </svg>
                 </div>
                 <h3 className="text-lg font-bold mb-3">Sports Club</h3>
-                <p className="text-sm text-slate-300">
+                <p className="text-sm text-sky-100">
                   Join various sports teams including swimming, cricket, football, badminton. Train regularly and compete in inter-school tournaments.
                 </p>
               </CardBody>
             </Card>
 
-            <Card className="bg-white/10 backdrop-blur-md border border-white/20 hover:bg-white/15 transition-all duration-300">
+            <Card className="!bg-white/10 backdrop-blur-md !border-white/20 text-white hover:!bg-white/15 transition-all duration-300">
               <CardBody className="text-center px-4 py-6">
                 <div className="w-16 h-16 bg-teal-500 rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg">
                   <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -753,27 +760,27 @@ export default function StudentsPage() {
                   </svg>
                 </div>
                 <h3 className="text-lg font-bold mb-3">Literary Club</h3>
-                <p className="text-sm text-slate-300">
+                <p className="text-sm text-sky-100">
                   Write stories, poems, and articles for the school magazine and literary competitions.
                 </p>
               </CardBody>
             </Card>
 
-            <Card className="bg-white/10 backdrop-blur-md border border-white/20 hover:bg-white/15 transition-all duration-300">
+            <Card className="!bg-white/10 backdrop-blur-md !border-white/20 text-white hover:!bg-white/15 transition-all duration-300">
               <CardBody className="text-center px-4 py-6">
-                <div className="w-16 h-16 bg-indigo-500 rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg">
+                <div className="w-16 h-16 bg-cyan-600 rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg">
                   <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
                   </svg>
                 </div>
                 <h3 className="text-lg font-bold mb-3">Photography Club</h3>
-                <p className="text-sm text-slate-300">
+                <p className="text-sm text-sky-100">
                   Capture beautiful moments, learn photography techniques, and create stunning visual stories.
                 </p>
               </CardBody>
             </Card>
 
-            <Card className="bg-white/10 backdrop-blur-md border border-white/20 hover:bg-white/15 transition-all duration-300">
+            <Card className="!bg-white/10 backdrop-blur-md !border-white/20 text-white hover:!bg-white/15 transition-all duration-300">
               <CardBody className="text-center px-4 py-6">
                 <div className="w-16 h-16 bg-cyan-500 rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg">
                   <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -781,22 +788,36 @@ export default function StudentsPage() {
                   </svg>
                 </div>
                 <h3 className="text-lg font-bold mb-3">Environment Club</h3>
-                <p className="text-sm text-slate-300">
+                <p className="text-sm text-sky-100">
                   Promote eco-friendly practices, organize tree plantation drives, and create environmental awareness.
                 </p>
               </CardBody>
             </Card>
 
-            <Card className="bg-white/10 backdrop-blur-md border border-white/20 hover:bg-white/15 transition-all duration-300">
+            <Card className="!bg-white/10 backdrop-blur-md !border-white/20 text-white hover:!bg-white/15 transition-all duration-300">
               <CardBody className="text-center px-4 py-6">
-                <div className="w-16 h-16 bg-emerald-500 rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg">
+                <div className="w-16 h-16 bg-cyan-600 rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg">
                   <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z" />
                   </svg>
                 </div>
-                <h3 className="text-lg font-bold mb-3">Quiz Club</h3>
-                <p className="text-sm text-slate-300">
+                <h3 className="text-lg font-bold mb-3 text-white">Quiz Club</h3>
+                <p className="text-sm text-sky-100">
                   Test your knowledge, participate in quiz competitions, and enhance your general awareness.
+                </p>
+              </CardBody>
+            </Card>
+
+            <Card className="!bg-white/10 backdrop-blur-md !border-cyan-300/40 text-white hover:!bg-white/15 transition-all duration-300">
+              <CardBody className="text-center px-4 py-6">
+                <div className="w-16 h-16 bg-gradient-to-br from-cyan-400 to-sky-500 rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg">
+                  <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                  </svg>
+                </div>
+                <h3 className="text-lg font-bold mb-3 text-white">AI Club</h3>
+                <p className="text-sm text-sky-100">
+                  Explore Artificial Intelligence, build smart student apps, and learn prompt engineering and coding skills.
                 </p>
               </CardBody>
             </Card>
@@ -805,7 +826,7 @@ export default function StudentsPage() {
       </section>
 
       {/* Campus Life Gallery */}
-      <section className="py-12 sm:py-16 lg:py-20 bg-gray-50">
+      <section className="py-12 sm:py-16 lg:py-20 bg-sky-50/40">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <SectionTitle centered subtitle="Take a visual journey through our vibrant campus life and memorable moments">
             Campus Life Gallery
@@ -879,7 +900,7 @@ export default function StudentsPage() {
 
           {/* View More Gallery Button */}
           <div className="text-center">
-            <Link href="/gallery" className="inline-flex items-center px-8 py-3 bg-gradient-to-r from-purple-500 to-blue-600 hover:from-purple-600 hover:to-blue-700 text-white font-semibold rounded-lg shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300">
+            <Link href="/gallery" className="inline-flex items-center px-8 py-3 bg-gradient-to-r from-cyan-500 to-cyan-600 hover:from-cyan-600 hover:to-cyan-700 text-white font-semibold rounded-lg shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300">
               <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
               </svg>
@@ -913,7 +934,7 @@ export default function StudentsPage() {
               </CardBody>
             </Card>
 
-            <Card hover className="bg-gradient-to-br from-green-50 to-emerald-100 border border-green-200 shadow-lg">
+            <Card hover className="bg-gradient-to-br from-green-50 to-cyan-100 border border-green-200 shadow-lg">
               <CardBody className="p-6 text-center">
                 <div className="w-20 h-20 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-4">
                   <svg className="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -929,15 +950,15 @@ export default function StudentsPage() {
               </CardBody>
             </Card>
 
-            <Card hover className="bg-gradient-to-br from-purple-50 to-violet-100 border border-purple-200 shadow-lg">
+            <Card hover className="bg-gradient-to-br from-cyan-50 to-violet-100 border border-cyan-200 shadow-lg">
               <CardBody className="p-6 text-center">
-                <div className="w-20 h-20 bg-purple-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                <div className="w-20 h-20 bg-cyan-500 rounded-full flex items-center justify-center mx-auto mb-4">
                   <svg className="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122" />
                   </svg>
                 </div>
                 <h3 className="text-xl font-bold text-gray-800 mb-2">Cultural Stars</h3>
-                <p className="text-3xl font-bold text-purple-600 mb-2">25+</p>
+                <p className="text-3xl font-bold text-cyan-600 mb-2">25+</p>
                 <p className="text-gray-600 text-sm mb-4">Awards in Arts & Culture</p>
                 <p className="text-gray-700 text-sm">
                   Students shine in music, dance, drama, and art competitions at regional and national levels.
@@ -961,15 +982,15 @@ export default function StudentsPage() {
               </CardBody>
             </Card>
 
-            <Card hover className="bg-gradient-to-br from-indigo-50 to-blue-100 border border-indigo-200 shadow-lg">
+            <Card hover className="bg-gradient-to-br from-cyan-50 to-sky-100 border border-cyan-200 shadow-lg">
               <CardBody className="p-6 text-center">
-                <div className="w-20 h-20 bg-indigo-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                <div className="w-20 h-20 bg-cyan-600 rounded-full flex items-center justify-center mx-auto mb-4">
                   <svg className="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
                   </svg>
                 </div>
                 <h3 className="text-xl font-bold text-gray-800 mb-2">Future Scientists</h3>
-                <p className="text-3xl font-bold text-indigo-600 mb-2">100</p>
+                <p className="text-3xl font-bold text-cyan-700 mb-2">100</p>
                 <p className="text-gray-600 text-sm mb-4">Olympiad Participants</p>
                 <p className="text-gray-700 text-sm">
                   All participants received certificates and expert guidance programs have been initiated for continued excellence.
@@ -981,12 +1002,12 @@ export default function StudentsPage() {
       </section>
 
       {/* Call to Action */}
-      <section className="py-12 sm:py-16 lg:py-20 bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900 text-white">
+      <section className="py-12 sm:py-16 lg:py-20 bg-gradient-to-br from-sky-900 via-sky-900 to-sky-950 text-white">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold mb-6 leading-tight">
             Ready to Start Your Amazing Journey?
           </h2>
-          <p className="text-base sm:text-lg lg:text-xl text-purple-100 mb-8 max-w-3xl mx-auto leading-relaxed">
+          <p className="text-base sm:text-lg lg:text-xl text-cyan-100 mb-8 max-w-3xl mx-auto leading-relaxed">
             Join thousands of happy students who are living their dreams, making best friends, and creating unforgettable memories at RSK Public School.
           </p>
           <div className="flex justify-center">

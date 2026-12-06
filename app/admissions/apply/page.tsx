@@ -40,10 +40,10 @@ export default function ApplyPage() {
     }
   };
 
-  const inputClass = "w-full px-4 py-3 bg-white text-gray-900 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-transparent outline-none placeholder:text-gray-400";
+  const inputClass = "w-full px-4 py-3 bg-white text-gray-900 border border-gray-300 rounded-lg focus:ring-2 focus:ring-cyan-600 focus:border-transparent outline-none placeholder:text-gray-400";
 
   return (
-    <div className="min-h-screen bg-gray-50 py-16">
+    <div className="min-h-screen bg-sky-50/40 py-16">
       <div className="container mx-auto px-4">
         <SectionTitle centered subtitle="Get instant response on WhatsApp or fill our quick form">
           Quick Admission Enquiry
@@ -114,10 +114,10 @@ export default function ApplyPage() {
                       placeholder="Share any additional information, special requirements, or questions..." />
                   </div>
 
-                  <div className="bg-gray-50 p-4 rounded-lg border border-gray-200">
+                  <div className="bg-sky-50/40 p-4 rounded-lg border border-gray-200">
                     <label className="flex items-start gap-3">
                       <input type="checkbox" required checked={form.consent} onChange={e => set('consent', e.target.checked)}
-                        className="mt-1 w-5 h-5 text-blue-600 border-gray-300 rounded focus:ring-blue-600" />
+                        className="mt-1 w-5 h-5 text-cyan-600 border-gray-300 rounded focus:ring-cyan-600" />
                       <span className="text-sm text-gray-700">
                         I agree to the terms and conditions and confirm that the information provided is accurate.
                       </span>

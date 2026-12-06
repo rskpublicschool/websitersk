@@ -6,7 +6,8 @@ import Button from '@/app/components/Button';
 
 export const metadata: Metadata = {
   title: "Admission Process - Step by Step Guide",
-  description: "Complete step-by-step admission process for RSK Public School. From counselling to final admission confirmation.",
+  description: "Complete step-by-step CBSE admission process for RSK Public School, Dehri on Sone. From counselling to document verification and enrollment.",
+  alternates: { canonical: '/admissions/process' },
 };
 
 export default function AdmissionProcessPage() {
@@ -105,18 +106,18 @@ export default function AdmissionProcessPage() {
 
   const getColorClasses = (color: string) => {
     const colorMap = {
-      blue: "bg-blue-500 border-blue-200 text-blue-700",
+      blue: "bg-cyan-500 border-sky-200 text-cyan-700",
       green: "bg-green-500 border-green-200 text-green-700",
-      purple: "bg-purple-500 border-purple-200 text-purple-700",
-      amber: "bg-amber-500 border-amber-200 text-amber-700",
-      indigo: "bg-indigo-500 border-indigo-200 text-indigo-700",
-      emerald: "bg-emerald-500 border-emerald-200 text-emerald-700"
+      purple: "bg-cyan-500 border-cyan-200 text-cyan-700",
+      amber: "bg-cyan-600 border-sky-200 text-cyan-800",
+      indigo: "bg-cyan-600 border-cyan-200 text-cyan-800",
+      emerald: "bg-cyan-600 border-emerald-200 text-teal-700"
     };
     return colorMap[color as keyof typeof colorMap] || colorMap.blue;
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 py-16">
+    <div className="min-h-screen bg-sky-50/40 py-16">
       <div className="container mx-auto px-4">
         <SectionTitle centered subtitle="Your step-by-step guide to joining our school community">
           Admission Process
@@ -166,17 +167,17 @@ export default function AdmissionProcessPage() {
             {processSteps.map((step, index) => (
               <div key={step.id} className={`relative mb-12 ${index % 2 === 0 ? 'md:pr-1/2' : 'md:pl-1/2'}`}>
                 {/* Timeline Dot */}
-                <div className="hidden md:block absolute top-8 left-1/2 transform -translate-x-1/2 w-4 h-4 bg-white border-4 border-blue-500 rounded-full z-10"></div>
+                <div className="hidden md:block absolute top-8 left-1/2 transform -translate-x-1/2 w-4 h-4 bg-white border-4 border-cyan-500 rounded-full z-10"></div>
                 
                 {/* Step Card */}
                 <div className={`${index % 2 === 0 ? 'md:mr-8' : 'md:ml-8'}`}>
                   <Card className="shadow-lg hover:shadow-xl transition-shadow duration-300">
-                    <CardHeader className={`bg-gradient-to-r ${step.color === 'blue' ? 'from-blue-500 to-blue-600' : 
+                    <CardHeader className={`bg-gradient-to-r ${step.color === 'blue' ? 'from-cyan-500 to-cyan-600' : 
                       step.color === 'green' ? 'from-green-500 to-green-600' :
-                      step.color === 'purple' ? 'from-purple-500 to-purple-600' :
-                      step.color === 'amber' ? 'from-amber-500 to-amber-600' :
-                      step.color === 'indigo' ? 'from-indigo-500 to-indigo-600' :
-                      'from-emerald-500 to-emerald-600'} text-white`}>
+                      step.color === 'purple' ? 'from-cyan-500 to-cyan-600' :
+                      step.color === 'amber' ? 'from-cyan-600 to-cyan-700' :
+                      step.color === 'indigo' ? 'from-cyan-600 to-cyan-700' :
+                      'from-cyan-600 to-teal-600'} text-white`}>
                       <div className="flex items-center gap-4">
                         <div className="text-4xl">{step.icon}</div>
                         <div>
@@ -223,7 +224,7 @@ export default function AdmissionProcessPage() {
               <div className="grid md:grid-cols-2 gap-8">
                 <div>
                   <h4 className="font-semibold text-gray-900 mb-4 flex items-center gap-2">
-                    <svg className="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg className="w-5 h-5 text-cyan-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                     </svg>
                     Student Documents
@@ -240,7 +241,7 @@ export default function AdmissionProcessPage() {
                       "Caste certificate (if applicable)"
                     ].map((doc, index) => (
                       <li key={index} className="flex items-start gap-3">
-                        <input type="checkbox" className="mt-1 rounded border-gray-300 text-blue-600 focus:ring-blue-500" />
+                        <input type="checkbox" className="mt-1 rounded border-gray-300 text-cyan-600 focus:ring-cyan-500" />
                         <span className="text-gray-700">{doc}</span>
                       </li>
                     ))}
@@ -278,18 +279,18 @@ export default function AdmissionProcessPage() {
 
         {/* Contact Information */}
         <div className="max-w-4xl mx-auto mt-12">
-          <Card className="bg-gradient-to-r from-blue-900 to-indigo-900 text-white">
+          <Card className="bg-gradient-to-r from-sky-900 to-sky-950 text-white">
             <CardBody>
               <div className="text-center">
                 <h3 className="text-2xl font-bold mb-4">Need Help with the Admission Process?</h3>
-                <p className="text-blue-100 mb-6 max-w-2xl mx-auto">
+                <p className="text-sky-100 mb-6 max-w-2xl mx-auto">
                   Our admission team is here to guide you through every step. Contact us for personalized assistance.
                 </p>
                 <div className="flex flex-wrap gap-4 justify-center">
                   <Button href="/contact" variant="secondary" size="lg">
                     Contact Admission Office
                   </Button>
-                  <Button href="/admissions/apply" variant="outline" size="lg" className="bg-white/10 backdrop-blur-sm border-white hover:bg-white hover:text-blue-900">
+                  <Button href="/admissions/apply" variant="outline" size="lg" className="bg-white/10 backdrop-blur-sm border-white hover:bg-white hover:text-sky-900">
                     Start Application
                   </Button>
                 </div>
@@ -297,17 +298,17 @@ export default function AdmissionProcessPage() {
                   <div>
                     <div className="text-2xl mb-2">📞</div>
                     <div className="font-semibold">Call Us</div>
-                    <div className="text-blue-200">+91-9431234567</div>
+                    <div className="text-sky-200">+91-9431234567</div>
                   </div>
                   <div>
                     <div className="text-2xl mb-2">✉️</div>
                     <div className="font-semibold">Email Us</div>
-                    <div className="text-blue-200">admissions@rskschool.edu.in</div>
+                    <div className="text-sky-200">admissions@rskschool.edu.in</div>
                   </div>
                   <div>
                     <div className="text-2xl mb-2">🕒</div>
                     <div className="font-semibold">Office Hours</div>
-                    <div className="text-blue-200">Mon-Sat: 9 AM - 4 PM</div>
+                    <div className="text-sky-200">Mon-Sat: 9 AM - 4 PM</div>
                   </div>
                 </div>
               </div>

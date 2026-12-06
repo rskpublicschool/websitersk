@@ -225,7 +225,7 @@ export default function PhotoGalleryClient() {
   }, [isLightboxOpen, handlePrevImage, handleNextImage]);
 
   return (
-    <div className="min-h-screen bg-gray-50 py-12 sm:py-16">
+    <div className="min-h-screen bg-sky-50/40 py-12 sm:py-16">
       <div className="container mx-auto px-4">
         <SectionTitle centered subtitle="Click any image or category to view full-size photos in the popup lightbox">
           Photo Gallery - {totalPhotosCount} Photos Available
@@ -238,7 +238,7 @@ export default function PhotoGalleryClient() {
               onClick={() => setSelectedFilter('all')}
               className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 ${
                 selectedFilter === 'all'
-                  ? 'bg-blue-600 text-white shadow-md'
+                  ? 'bg-cyan-600 text-white shadow-md'
                   : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
               }`}
             >
@@ -251,7 +251,7 @@ export default function PhotoGalleryClient() {
                 onClick={() => setSelectedFilter(idx)}
                 className={`px-3 py-1.5 rounded-xl text-xs font-medium transition-all duration-200 ${
                   selectedFilter === idx
-                    ? 'bg-blue-600 text-white shadow-md'
+                    ? 'bg-cyan-600 text-white shadow-md'
                     : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
                 }`}
               >
@@ -297,7 +297,7 @@ export default function PhotoGalleryClient() {
                           {/* Click Hint Overlay */}
                           <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/40 backdrop-blur-[2px]">
                             <div className="bg-white/95 text-gray-900 px-4 py-2 rounded-full font-bold text-xs shadow-xl flex items-center gap-2 transform group-hover:scale-105 transition-transform">
-                              <svg className="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                              <svg className="w-4 h-4 text-cyan-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7" />
                               </svg>
                               <span>Click to Expand Lightbox</span>
@@ -305,7 +305,7 @@ export default function PhotoGalleryClient() {
                           </div>
                         </>
                       ) : (
-                        <div className="h-full flex items-center justify-center bg-blue-600 text-white font-semibold text-sm">
+                        <div className="h-full flex items-center justify-center bg-cyan-600 text-white font-semibold text-sm">
                           No Preview Available
                         </div>
                       )}
@@ -314,7 +314,7 @@ export default function PhotoGalleryClient() {
                     <div className="p-5 flex-1 flex flex-col justify-between">
                       <div>
                         <div className="flex items-center justify-between mb-1">
-                          <h3 className="text-lg font-bold text-gray-900 group-hover:text-blue-600 transition-colors">
+                          <h3 className="text-lg font-bold text-gray-900 group-hover:text-cyan-600 transition-colors">
                             {category.name}
                           </h3>
                         </div>
@@ -333,7 +333,7 @@ export default function PhotoGalleryClient() {
                                 <button
                                   key={imgIdx}
                                   onClick={() => openLightbox(realCategoryIndex, imgIdx + 1)}
-                                  className="aspect-square bg-slate-900 rounded-lg overflow-hidden relative group/thumb border border-gray-200 hover:border-blue-500 hover:ring-2 hover:ring-blue-400 transition-all p-0.5"
+                                  className="aspect-square bg-slate-900 rounded-lg overflow-hidden relative group/thumb border border-gray-200 hover:border-cyan-500 hover:ring-2 hover:ring-cyan-400 transition-all p-0.5"
                                   title={`View Photo ${imgIdx + 2}`}
                                 >
                                   <img
@@ -349,11 +349,11 @@ export default function PhotoGalleryClient() {
                               {category.count > 4 && (
                                 <button
                                   onClick={() => openLightbox(realCategoryIndex, 4)}
-                                  className="aspect-square bg-gradient-to-br from-blue-600 to-indigo-700 hover:from-blue-700 hover:to-indigo-800 text-white rounded-lg flex flex-col items-center justify-center p-1 border border-blue-400 shadow-md hover:scale-105 transition-all cursor-pointer"
+                                  className="aspect-square bg-gradient-to-br from-cyan-600 to-cyan-800 hover:from-cyan-700 hover:to-sky-900 text-white rounded-lg flex flex-col items-center justify-center p-1 border border-cyan-400 shadow-md hover:scale-105 transition-all cursor-pointer"
                                   title="View all photos in this category"
                                 >
                                   <span className="text-xs font-extrabold">+{category.count - 4}</span>
-                                  <span className="text-[9px] uppercase font-semibold text-blue-200">More</span>
+                                  <span className="text-[9px] uppercase font-semibold text-sky-200">More</span>
                                 </button>
                               )}
                             </div>
@@ -364,7 +364,7 @@ export default function PhotoGalleryClient() {
                       {/* View All Photos Button */}
                       <button
                         onClick={() => openLightbox(realCategoryIndex, 0)}
-                        className="mt-4 w-full py-2.5 bg-gray-100 hover:bg-blue-600 hover:text-white text-gray-800 text-xs font-bold rounded-xl transition-all duration-300 flex items-center justify-center gap-2 group/btn shadow-sm"
+                        className="mt-4 w-full py-2.5 bg-gray-100 hover:bg-cyan-600 hover:text-white text-gray-800 text-xs font-bold rounded-xl transition-all duration-300 flex items-center justify-center gap-2 group/btn shadow-sm"
                       >
                         <span>View All {category.count} Photos in Lightbox</span>
                         <svg className="w-4 h-4 transform group-hover/btn:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -386,7 +386,7 @@ export default function PhotoGalleryClient() {
           <div className="flex items-center justify-between pb-3 border-b border-gray-800 z-10">
             <div>
               <div className="flex items-center gap-2">
-                <span className="px-2.5 py-0.5 bg-blue-600 text-white text-xs font-bold rounded-full">
+                <span className="px-2.5 py-0.5 bg-cyan-600 text-white text-xs font-bold rounded-full">
                   {currentCategory.name}
                 </span>
                 <span className="text-gray-400 text-xs sm:text-sm font-semibold">
@@ -417,7 +417,7 @@ export default function PhotoGalleryClient() {
             {currentImages.length > 1 && (
               <button
                 onClick={handlePrevImage}
-                className="absolute left-2 sm:left-6 z-20 w-12 h-12 sm:w-14 sm:h-14 bg-black/60 hover:bg-blue-600/90 text-white rounded-full flex items-center justify-center transition-all duration-200 border border-white/20 shadow-2xl backdrop-blur-md hover:scale-110 active:scale-95"
+                className="absolute left-2 sm:left-6 z-20 w-12 h-12 sm:w-14 sm:h-14 bg-black/60 hover:bg-cyan-600/90 text-white rounded-full flex items-center justify-center transition-all duration-200 border border-white/20 shadow-2xl backdrop-blur-md hover:scale-110 active:scale-95"
                 aria-label="Previous Photo"
               >
                 <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -440,7 +440,7 @@ export default function PhotoGalleryClient() {
             {currentImages.length > 1 && (
               <button
                 onClick={handleNextImage}
-                className="absolute right-2 sm:right-6 z-20 w-12 h-12 sm:w-14 sm:h-14 bg-black/60 hover:bg-blue-600/90 text-white rounded-full flex items-center justify-center transition-all duration-200 border border-white/20 shadow-2xl backdrop-blur-md hover:scale-110 active:scale-95"
+                className="absolute right-2 sm:right-6 z-20 w-12 h-12 sm:w-14 sm:h-14 bg-black/60 hover:bg-cyan-600/90 text-white rounded-full flex items-center justify-center transition-all duration-200 border border-white/20 shadow-2xl backdrop-blur-md hover:scale-110 active:scale-95"
                 aria-label="Next Photo"
               >
                 <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -460,7 +460,7 @@ export default function PhotoGalleryClient() {
                     onClick={() => setActiveImageIndex(idx)}
                     className={`w-14 h-14 sm:w-16 sm:h-16 flex-shrink-0 rounded-lg overflow-hidden border-2 transition-all duration-200 ${
                       idx === activeImageIndex
-                        ? 'border-blue-500 ring-2 ring-blue-400 scale-110 opacity-100'
+                        ? 'border-cyan-500 ring-2 ring-cyan-400 scale-110 opacity-100'
                         : 'border-gray-700 opacity-50 hover:opacity-100 hover:border-gray-400'
                     }`}
                   >

@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { navigationItems, schoolInfo } from '../lib/schoolData';
 
 /* ─────────────────────────────────────────────────────────
@@ -10,14 +11,14 @@ import { navigationItems, schoolInfo } from '../lib/schoolData';
    if you want a single source of truth across components.
 ───────────────────────────────────────────────────────── */
 const theme = {
-  ink: '#142822',
-  paper: '#f5f6f0',
-  brass: '#a9832f',
-  brassLight: '#d9b869',
-  brassDeep: '#8a6a24',
-  maroon: '#7a2333',
-  inkMuted: '#5b6b60',
-  line: '#ddd6c4',
+  ink: '#082f49',
+  paper: '#ffffff',
+  brass: '#0891b2',
+  brassLight: '#22d3ee',
+  brassDeep: '#0e7490',
+  maroon: '#0284c7',
+  inkMuted: '#475569',
+  line: '#bae6fd',
 };
 
 function Seal({ size = 52 }: { size?: number }) {
@@ -101,9 +102,9 @@ export default function Header() {
         ref={headerRef}
         className="sticky top-0 z-50 transition-all duration-300"
         style={{
-          background: isScrolled ? 'rgba(245,246,240,0.96)' : theme.paper,
+          background: isScrolled ? 'rgba(255,255,255,0.96)' : theme.paper,
           backdropFilter: isScrolled ? 'blur(10px)' : undefined,
-          boxShadow: isScrolled ? '0 8px 24px -16px rgba(20,40,34,0.35)' : undefined,
+          boxShadow: isScrolled ? '0 8px 24px -16px rgba(8,47,73,0.28)' : undefined,
           borderBottom: `1px solid ${theme.line}`,
         }}
       >
@@ -114,17 +115,20 @@ export default function Header() {
               <div className="relative w-12 h-12 sm:w-14 sm:h-14 flex items-center justify-center shrink-0">
                 <Seal size={56} />
                 <div className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-full overflow-hidden bg-white flex items-center justify-center">
-                  <img
+                  <Image
                     src="/logo RSK best shcool in dehri rohtas.png"
                     alt="RSK Public School Logo"
+                    width={36}
+                    height={36}
                     className="w-8 h-8 sm:w-9 sm:h-9 object-contain"
+                    priority
                   />
                 </div>
               </div>
               <div>
-                <h1 className="rsk-display text-[19px] sm:text-2xl md:text-[28px] leading-tight" style={{ color: theme.ink }}>
+                <span className="rsk-display block text-[19px] sm:text-2xl md:text-[28px] leading-tight" style={{ color: theme.ink }}>
                   {schoolInfo.name}
-                </h1>
+                </span>
                 <p className="rsk-mono text-[10px] sm:text-[11px] uppercase tracking-[0.16em] mt-0.5" style={{ color: theme.brassDeep }}>
                   Affiliated to C.B.S.E., New Delhi ({schoolInfo.affiliationNo})
                 </p>
@@ -168,8 +172,16 @@ export default function Header() {
               >
                 <Link
                   href={item.href}
-                  className="rsk-nav-link px-4 py-2 text-sm font-semibold flex items-center"
-                  style={{ color: theme.ink }}
+                  className={
+                    item.href === '/students-achievements'
+                      ? 'ml-1 px-3.5 py-1.5 text-xs font-bold rounded-full text-white transition-opacity hover:opacity-90 flex items-center whitespace-nowrap'
+                      : 'rsk-nav-link px-3 py-2 text-sm font-semibold flex items-center whitespace-nowrap'
+                  }
+                  style={
+                    item.href === '/students-achievements'
+                      ? { background: theme.brassDeep }
+                      : { color: theme.ink }
+                  }
                   onClick={() => setActiveDropdown(null)}
                 >
                   <span>{item.label}</span>
@@ -189,7 +201,7 @@ export default function Header() {
                 {item.children && activeDropdown === item.label && (
                   <div
                     className="rsk-dropdown-in absolute left-0 top-full mt-2 w-64 py-2 overflow-hidden"
-                    style={{ background: '#fffdf8', border: `1px solid ${theme.line}`, borderTop: `2px solid ${theme.brass}`, boxShadow: '0 20px 45px -22px rgba(20,40,34,0.4)' }}
+                    style={{ background: '#ffffff', border: `1px solid ${theme.line}`, borderTop: `2px solid ${theme.brass}`, boxShadow: '0 20px 45px -22px rgba(8,47,73,0.35)' }}
                   >
                     {item.children.map((child) => (
                       <Link

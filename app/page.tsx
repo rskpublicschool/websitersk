@@ -5,8 +5,7 @@ import SectionTitle from './components/SectionTitle';
 import { Card, CardBody } from './components/Card';
 import CounterStat from './components/CounterStat';
 import VisitorCounterRobust from './components/VisitorCounterRobust';
-import AdmissionPopup from './components/AdmissionPopup';
-import ChatbotWidget from './components/ChatbotWidget';
+import HomeClientWidgets from './components/HomeClientWidgets';
 import HeroCarousel from './components/HeroCarousel';
 import { schoolInfo } from './lib/schoolData';
 import { Metadata } from 'next';
@@ -34,19 +33,19 @@ export const metadata: Metadata = {
    Every color/spacing decision on this page derives from here.
 ───────────────────────────────────────────────────────── */
 const theme = {
-  ink: '#142822',
-  ink2: '#1c362d',
-  ink3: '#0e1f19',
-  paper: '#f5f6f0',
-  paperAlt: '#eeeadd',
-  brass: '#a9832f',
-  brassLight: '#d9b869',
-  brassDeep: '#8a6a24',
-  maroon: '#7a2333',
-  maroonLight: '#f4e7ea',
-  sage: '#4f7161',
-  inkMuted: '#5b6b60',
-  line: '#ddd6c4',
+  ink: '#082f49',       // Deep Ocean
+  ink2: '#0c4a6e',      // Ocean Blue
+  ink3: '#062033',      // Abyssal Ocean
+  paper: '#ffffff',     // Pure White
+  paperAlt: '#f0f9ff',  // Ocean Mist White
+  brass: '#0e7490',     // Deep Cyan (5.35:1 contrast with white)
+  brassLight: '#22d3ee',// Bright Cyan
+  brassDeep: '#0e7490', // Deep Cyan
+  maroon: '#0284c7',    // Ocean Sky Blue
+  maroonLight: '#e0f2fe',
+  sage: '#0d9488',      // Seafoam Teal
+  inkMuted: '#475569',  // Slate Ocean Muted
+  line: '#bae6fd',      // Light Cyan Hairline
 };
 
 const schoolJsonLd = {
@@ -75,27 +74,27 @@ function Seal({
   size?: number;
   tone?: 'brass' | 'maroon' | 'paper';
 }) {
-  const color = tone === 'brass' ? theme.brass : tone === 'maroon' ? theme.maroon : theme.paper;
+  const color = tone === 'brass' ? theme.brassLight : tone === 'maroon' ? theme.maroon : theme.paper;
   return (
     <div style={{ width: size, height: size }} className="relative flex items-center justify-center shrink-0">
-      <svg viewBox="0 0 100 100" className="absolute inset-0 w-full h-full">
+      <svg viewBox="0 0 100 100" className="absolute inset-0 w-full h-full" aria-hidden="true">
         <path
           d="M50 3 L58.5 11 L70 6.5 L74 18 L86 18 L86 30 L97.5 34 L93.5 45.5 L100 53 L93.5 60.5 L97.5 72 L86 72 L86 84 L74 84 L70 95.5 L58.5 91 L50 99 L41.5 91 L30 95.5 L26 84 L14 84 L14 72 L2.5 72 L6.5 60.5 L0 53 L6.5 45.5 L2.5 34 L14 30 L14 18 L26 18 L30 6.5 L41.5 11 Z"
           fill="none"
           stroke={color}
-          strokeWidth="1.4"
-          opacity="0.65"
+          strokeWidth="1.6"
+          opacity="0.75"
         />
-        <circle cx="50" cy="50" r="38" fill="none" stroke={color} strokeWidth="0.75" opacity="0.4" />
+        <circle cx="50" cy="50" r="38" fill="none" stroke={color} strokeWidth="0.9" opacity="0.5" />
       </svg>
-      <div className="relative">{children}</div>
+      <div className="relative flex flex-col items-center justify-center text-center leading-none">{children}</div>
     </div>
   );
 }
 
 /* ── Eyebrow: hairline-flanked label, used above every heading ── */
 function Eyebrow({ children, tone = 'brass', invert = false }: { children: React.ReactNode; tone?: 'brass' | 'maroon'; invert?: boolean }) {
-  const color = invert ? theme.brassLight : tone === 'brass' ? theme.brass : theme.maroon;
+  const color = invert ? theme.brassLight : tone === 'brass' ? theme.brassDeep : theme.maroon;
   return (
     <div className="inline-flex items-center gap-3 mb-4">
       <span style={{ width: 26, height: 1, background: color }} />
@@ -123,7 +122,7 @@ function FramedPhoto({
   return (
     <div
       className={`relative p-2 ${className}`}
-      style={{ background: 'transparent', border: `1px solid ${theme.line}`, boxShadow: '0 24px 60px -28px rgba(14,31,25,0.45)' }}
+      style={{ background: 'transparent', border: `1px solid ${theme.line}`, boxShadow: '0 24px 60px -28px rgba(8,47,73,0.35)' }}
     >
       <div className="relative overflow-hidden">{children}</div>
       {tag && (
@@ -158,23 +157,16 @@ export default function HomePage() {
       />
 
       <style>{`
-        @keyframes fadeInUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
-        @keyframes gentleRise { from { opacity: 0; transform: translateY(10px) scale(0.99); } to { opacity: 1; transform: translateY(0) scale(1); } }
-        .rsk-fade { animation: fadeInUp 0.7s cubic-bezier(0.22,1,0.36,1) both; }
-        .rsk-rise { animation: gentleRise 0.6s cubic-bezier(0.22,1,0.36,1) both; }
-        @media (prefers-reduced-motion: reduce) {
-          .rsk-fade, .rsk-rise { animation: none !important; opacity: 1 !important; transform: none !important; }
-        }
         .rsk-display { font-family: var(--font-display, 'Newsreader', ui-serif, Georgia, serif); }
         .rsk-mono { font-family: var(--font-mono, ui-monospace, 'IBM Plex Mono', monospace); }
+        .rsk-defer { content-visibility: auto; contain-intrinsic-size: auto 650px; }
         .rsk-ledger-card { transition: border-color .35s ease, transform .35s ease; }
         .rsk-ledger-card:hover { transform: translateY(-3px); }
         .rsk-link-underline { background-image: linear-gradient(currentColor,currentColor); background-position: 0 100%; background-repeat: no-repeat; background-size: 0% 1px; transition: background-size .3s ease; }
         .rsk-link-underline:hover { background-size: 100% 1px; }
       `}</style>
 
-      <AdmissionPopup />
-      <ChatbotWidget />
+      <HomeClientWidgets />
 
       {/* ══════════════════════════════════════════════════════
           HERO — deep forest register, brass seal & ledger grid
@@ -190,7 +182,7 @@ export default function HomePage() {
         />
         <div
           className="absolute inset-0 pointer-events-none"
-          style={{ background: `radial-gradient(ellipse 900px 500px at 15% 0%, rgba(169,131,47,0.14) 0%, transparent 60%)` }}
+          style={{ background: `radial-gradient(ellipse 900px 500px at 15% 0%, rgba(34,211,238,0.16) 0%, transparent 60%)` }}
         />
 
         {/* Documentary background photograph of the school */}
@@ -201,13 +193,14 @@ export default function HomePage() {
             aria-hidden="true"
             fill
             priority
+            quality={60}
             sizes="100vw"
             className="object-cover"
             style={{ opacity: 0.32 }}
           />
           <div
             className="absolute inset-0"
-            style={{ background: `linear-gradient(140deg, ${theme.ink} 0%, rgba(20,40,34,0.86) 45%, rgba(14,31,25,0.82) 100%)` }}
+            style={{ background: `linear-gradient(140deg, ${theme.ink} 0%, rgba(8,47,73,0.88) 45%, rgba(6,32,51,0.85) 100%)` }}
           />
         </div>
 
@@ -217,58 +210,57 @@ export default function HomePage() {
             {/* ── Left: record card copy ── */}
             <div className="lg:col-span-6 flex flex-col items-center lg:items-start text-center lg:text-left">
 
-              <div className="rsk-fade flex items-center gap-4 mb-7" style={{ animationDelay: '0.05s' }}>
-                <Seal size={54} tone="brass">
-                  <span className="rsk-mono text-[10px] font-bold tracking-wider" style={{ color: theme.brassLight }}>
-                    EST.
-                    <br />
-                    <span className="text-sm">{schoolInfo.establishedYear}</span>
+              <div className="flex items-center gap-4 mb-7">
+                <Seal size={62} tone="brass">
+                  <span className="rsk-mono flex flex-col items-center justify-center text-center leading-none" style={{ color: theme.brassLight }}>
+                    <span className="text-[9px] font-bold tracking-[0.18em]">EST.</span>
+                    <span className="text-[13px] font-bold tracking-wider mt-0.5">{schoolInfo.establishedYear}</span>
                   </span>
                 </Seal>
                 <div className="text-left">
                   <p className="rsk-mono text-[11px] uppercase tracking-[0.2em]" style={{ color: theme.brassLight }}>
                     CBSE Affiliated Institution
                   </p>
-                  <p className="text-xs text-[#9fb0a6] mt-0.5">Dehri on Sone, Bihar</p>
+                  <p className="text-xs text-[#bae6fd] mt-0.5">Dehri on Sone, Bihar</p>
                 </div>
               </div>
 
               {/* Achievement notice — styled as a stamped entry, not a glowing pill */}
-              <div className="rsk-fade w-full" style={{ animationDelay: '0.15s' }}>
+              <div className="w-full">
                 <div
                   className="inline-flex items-center gap-3 mb-7 px-4 py-2.5 text-left"
-                  style={{ border: `1px solid rgba(217,184,105,0.35)`, background: 'rgba(217,184,105,0.06)' }}
+                  style={{ border: `1px solid rgba(34,211,238,0.35)`, background: 'rgba(34,211,238,0.08)' }}
                 >
-                  <span className="rsk-mono text-[10px] font-bold px-1.5 py-0.5" style={{ background: theme.brass, color: theme.ink }}>
+                  <span className="rsk-mono text-[10px] font-bold px-1.5 py-0.5" style={{ background: theme.brassLight, color: theme.ink }}>
                     NEW
                   </span>
-                  <span className="text-xs sm:text-sm text-[#e7ddc4]">25 students win Gold in the National Science Olympiad</span>
+                  <span className="text-xs sm:text-sm text-[#e0f2fe]">25 students win Gold in the National Science Olympiad</span>
                 </div>
               </div>
 
-              <div className="rsk-fade" style={{ animationDelay: '0.25s' }}>
+              <div>
                 <h1 className="rsk-display text-4xl sm:text-5xl lg:text-6xl font-normal leading-[1.08] mb-6">
                   <span className="text-white">Welcome to RSK,</span>
                   <br />
-                  <span className="italic" style={{ color: theme.brassLight }}>Best CBSE School</span>
+                  <span className="italic" style={{ color: theme.brassLight }}>Best Academic CBSE School</span>
                   <br />
                   <span className="text-white">in Dehri</span>
                 </h1>
               </div>
 
-              <div className="rsk-fade" style={{ animationDelay: '0.35s' }}>
-                <p className="text-base sm:text-lg text-[#a9bab0] max-w-xl mb-9 leading-relaxed">
+              <div>
+                <p className="text-base sm:text-lg text-[#cbd5e1] max-w-xl mb-9 leading-relaxed">
                   Real progress, measurable performance outcome — building future leaders through
                   quality education and holistic development.
                 </p>
               </div>
 
-              <div className="rsk-fade w-full" style={{ animationDelay: '0.45s' }}>
+              <div className="w-full">
                 <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto justify-center lg:justify-start mb-9">
                   <Link
                     href="/admissions"
                     className="group inline-flex items-center justify-center gap-2.5 px-7 py-4 font-semibold text-sm text-white transition-all duration-300 hover:-translate-y-0.5"
-                    style={{ background: theme.brass, boxShadow: '0 14px 30px -12px rgba(169,131,47,0.55)' }}
+                    style={{ background: theme.brass, boxShadow: '0 14px 30px -12px rgba(14,116,144,0.55)' }}
                   >
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
@@ -291,7 +283,7 @@ export default function HomePage() {
             </div>
 
             {/* ── Right: carousel, framed like a register photograph ── */}
-            <div className="lg:col-span-6 w-full rsk-rise" style={{ animationDelay: '0.3s' }}>
+            <div className="lg:col-span-6 w-full">
               <FramedPhoto tag="RSK Public School — Bastipur, Dehri">
                 <HeroCarousel />
               </FramedPhoto>
@@ -299,9 +291,9 @@ export default function HomePage() {
           </div>
 
           {/* ── Explore strip — ledger tabs, not glass pills ── */}
-          <div className="mt-14 pt-10 max-w-4xl mx-auto w-full rsk-fade" style={{ animationDelay: '0.55s' }}>
+          <div className="mt-14 pt-10 max-w-4xl mx-auto w-full">
             <LedgerRule tone="rgba(255,255,255,0.12)" />
-            <p className="text-center rsk-mono text-[11px] text-[#8a9a90] uppercase tracking-[0.25em] my-6">
+            <p className="text-center rsk-mono text-[11px] text-[#7dd3fc] uppercase tracking-[0.25em] my-6">
               Explore Our School
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-2xl mx-auto">
@@ -313,7 +305,7 @@ export default function HomePage() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="group flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium text-[#dbe4dc] transition-all duration-300 hover:text-white"
+                  className="group flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium text-[#e0f2fe] transition-all duration-300 hover:text-white"
                   style={{ border: '1px solid rgba(255,255,255,0.14)' }}
                 >
                   <svg className="w-4 h-4 shrink-0" fill="none" stroke={theme.brassLight} viewBox="0 0 24 24">
@@ -330,7 +322,7 @@ export default function HomePage() {
       {/* ══════════════════════════════════════════════════════
           STATS — "Progress Report" ledger cells
       ══════════════════════════════════════════════════════ */}
-      <section className="relative py-16 sm:py-20" style={{ background: theme.paper }}>
+      <section className="rsk-defer relative py-16 sm:py-20" style={{ background: theme.paper }}>
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <Eyebrow>By The Numbers</Eyebrow>
@@ -341,7 +333,7 @@ export default function HomePage() {
 
           <div
             className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6"
-            style={{ border: `1px solid ${theme.line}`, background: '#fffdf8' }}
+            style={{ border: `1px solid ${theme.line}`, background: '#ffffff' }}
           >
             {[
               { endValue: 20, suffix: '+', label: 'Years of Excellence' },
@@ -376,7 +368,7 @@ export default function HomePage() {
       {/* ══════════════════════════════════════════════════════
           BOARD ACHIEVERS — dark register panel
       ══════════════════════════════════════════════════════ */}
-      <section className="relative py-16 sm:py-20 lg:py-24" style={{ background: theme.ink2 }}>
+      <section className="rsk-defer relative py-16 sm:py-20 lg:py-24" style={{ background: theme.ink2 }}>
         <div
           className="absolute inset-0 opacity-[0.04] pointer-events-none"
           style={{
@@ -390,7 +382,7 @@ export default function HomePage() {
             <h2 className="rsk-display text-3xl sm:text-4xl lg:text-5xl text-white mb-5">
               Our Board Achievers
             </h2>
-            <p className="text-base sm:text-lg text-[#b7c2ba] max-w-3xl mx-auto leading-relaxed">
+            <p className="text-base sm:text-lg text-[#bae6fd] max-w-3xl mx-auto leading-relaxed">
               We are thrilled to announce our CBSE Board toppers! These exceptional students have scored outstanding
               percentages in the CBSE Board examinations 2026 for both 10th and 12th standards, making us proud with
               their dedication and excellence.
@@ -435,14 +427,14 @@ export default function HomePage() {
           </div>
 
           <div className="text-center mt-14">
-            <p className="text-[#9fb0a6] text-base mb-7 max-w-2xl mx-auto">
+            <p className="text-[#bae6fd] text-base mb-7 max-w-2xl mx-auto">
               Join the ranks of our successful students! With dedicated faculty, comprehensive curriculum, and
               personalized attention, we nurture each student to achieve their full potential.
             </p>
             <Link
               href="/admissions"
               className="inline-flex items-center gap-2.5 px-8 py-4 font-semibold text-sm text-white transition-all duration-300 hover:-translate-y-0.5"
-              style={{ background: theme.brass, boxShadow: '0 14px 30px -12px rgba(169,131,47,0.5)' }}
+              style={{ background: theme.brass, boxShadow: '0 14px 30px -12px rgba(14,116,144,0.5)' }}
             >
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
@@ -455,7 +447,7 @@ export default function HomePage() {
       {/* ─────────────────────────────────────────────────────────────
           OUR SPORTS AND GAMES EXCELLENCE — District Sports Championship
       ───────────────────────────────────────────────────────────── */}
-      <section className="relative py-16 sm:py-20 lg:py-24" style={{ background: theme.paperAlt }}>
+      <section className="rsk-defer relative py-16 sm:py-20 lg:py-24" style={{ background: theme.paperAlt }}>
         <div
           className="absolute inset-0 opacity-[0.04] pointer-events-none"
           style={{
@@ -489,7 +481,7 @@ export default function HomePage() {
             >
               <div>
                 <FramedPhoto tag="District Champions 2026–27" className="w-full">
-                  <div className="relative w-full aspect-[16/10] bg-[#1a2e26]">
+                  <div className="relative w-full aspect-[16/10] bg-[#062033]">
                     <Image
                       src="/districtsportschampioship/RSK public school winners district level sports championship..jpeg"
                       alt="RSK Public School winners and medalists at the District Level Sports Championship"
@@ -533,7 +525,7 @@ export default function HomePage() {
             >
               <div>
                 <FramedPhoto tag="Felicitation Ceremony" className="w-full">
-                  <div className="relative w-full aspect-[16/10] bg-[#1a2e26]">
+                  <div className="relative w-full aspect-[16/10] bg-[#062033]">
                     <Image
                       src="/districtsportschampioship/All winners of district sports champioship  with director.jpeg"
                       alt="RSK Public School winners of district sports championship felicitated by Director and management"
@@ -547,7 +539,7 @@ export default function HomePage() {
                   <div className="flex items-center gap-2 mb-2">
                     <span
                       className="inline-block text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5"
-                      style={{ background: '#f8f4e6', color: theme.brassDeep }}
+                      style={{ background: '#e0f2fe', color: theme.brassDeep }}
                     >
                       Leadership Honour
                     </span>
@@ -742,7 +734,7 @@ export default function HomePage() {
       {/* ══════════════════════════════════════════════════════
           WHY CHOOSE US — ledger cards
       ══════════════════════════════════════════════════════ */}
-      <section className="relative py-16 sm:py-20 lg:py-24" style={{ background: theme.paper }}>
+      <section className="rsk-defer relative py-16 sm:py-20 lg:py-24" style={{ background: theme.paper }}>
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-14">
             <Eyebrow>Our Strengths</Eyebrow>
@@ -790,17 +782,17 @@ export default function HomePage() {
       {/* ══════════════════════════════════════════════════════
           ABOUT US
       ══════════════════════════════════════════════════════ */}
-      <section className="relative py-16 sm:py-20 lg:py-24" style={{ background: theme.ink }}>
+      <section className="rsk-defer relative py-16 sm:py-20 lg:py-24" style={{ background: theme.ink }}>
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-14">
             <Eyebrow invert>Our Heritage</Eyebrow>
             <h2 className="rsk-display text-3xl sm:text-4xl lg:text-5xl text-white mb-4">About RSK Public School</h2>
-            <p className="text-base text-[#b7c2ba] max-w-xl mx-auto">Our story, leadership, and commitment to excellence</p>
+            <p className="text-base text-[#bae6fd] max-w-xl mx-auto">Our story, leadership, and commitment to excellence</p>
           </div>
 
           <div className="max-w-5xl mx-auto space-y-10">
             {/* Intro, set as a record entry with an oversized quote seal */}
-            <div className="relative px-8 sm:px-14 py-10 sm:py-12 text-center" style={{ border: '1px solid rgba(217,184,105,0.25)' }}>
+            <div className="relative px-8 sm:px-14 py-10 sm:py-12 text-center" style={{ border: '1px solid rgba(34,211,238,0.28)' }}>
               <div className="flex justify-center mb-6">
                 <Seal size={52} tone="brass">
                   <span className="rsk-display italic text-2xl" style={{ color: theme.brassLight }}>&ldquo;</span>
@@ -811,7 +803,7 @@ export default function HomePage() {
                 Affiliated with the Central Board of Secondary Education (CBSE), we are committed to nurturing young
                 minds and shaping future leaders through holistic education.
               </p>
-              <p className="text-[#9fb0a6] text-sm leading-relaxed">
+              <p className="text-[#bae6fd] text-sm leading-relaxed">
                 Our journey of over two decades has been marked by academic excellence, innovative teaching methods,
                 and a deep commitment to student development.
               </p>
@@ -857,7 +849,7 @@ export default function HomePage() {
       {/* ══════════════════════════════════════════════════════
           INFORMATION HUB — index-card catalogue
       ══════════════════════════════════════════════════════ */}
-      <section className="relative py-16 sm:py-20 lg:py-24" style={{ background: theme.paper }}>
+      <section className="rsk-defer relative py-16 sm:py-20 lg:py-24" style={{ background: theme.paper }}>
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-14">
             <Eyebrow>Resources</Eyebrow>
@@ -909,9 +901,9 @@ export default function HomePage() {
       {/* ══════════════════════════════════════════════════════
           SCIENCE OLYMPIAD — dark medal panel
       ══════════════════════════════════════════════════════ */}
-      <section className="relative py-16 sm:py-20" style={{ background: theme.ink2 }}>
+      <section className="rsk-defer relative py-16 sm:py-20" style={{ background: theme.ink2 }}>
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-5xl mx-auto" style={{ border: '1px solid rgba(217,184,105,0.25)' }}>
+          <div className="max-w-5xl mx-auto" style={{ border: '1px solid rgba(34,211,238,0.28)' }}>
             <div className="p-8 sm:p-12">
               <div className="text-center mb-10">
                 <div className="flex justify-center mb-5">
@@ -923,7 +915,7 @@ export default function HomePage() {
                 </div>
                 <Eyebrow invert>Latest Achievement</Eyebrow>
                 <h2 className="rsk-display text-2xl sm:text-3xl lg:text-4xl text-white mb-5">Science Olympiad Champions</h2>
-                <p className="text-base sm:text-lg text-[#b7c2ba] max-w-3xl mx-auto">
+                <p className="text-base sm:text-lg text-[#bae6fd] max-w-3xl mx-auto">
                   We&apos;re thrilled to announce that <strong className="text-white font-semibold">25 of our brilliant students</strong> have
                   won <strong style={{ color: theme.brassLight }}>Gold Medal of Excellence</strong> in the SOF National Science Olympiad,
                   achieving top international rankings.
@@ -938,20 +930,20 @@ export default function HomePage() {
                 ].map((stat, i) => (
                   <div key={stat.label} className="text-center py-7" style={{ borderLeft: i > 0 ? '1px solid rgba(255,255,255,0.1)' : undefined }}>
                     <div className="rsk-display text-4xl mb-2" style={{ color: theme.brassLight }}>{stat.value}</div>
-                    <div className="rsk-mono text-[11px] uppercase tracking-wider text-[#9fb0a6]">{stat.label}</div>
+                    <div className="rsk-mono text-[11px] uppercase tracking-wider text-[#7dd3fc]">{stat.label}</div>
                   </div>
                 ))}
               </div>
 
               <div className="text-center">
-                <p className="text-[#9fb0a6] text-sm mb-6">
+                <p className="text-[#bae6fd] text-sm mb-6">
                   From Class 1 to Class 10, our students have made us proud with their dedication to science and learning.
                   The Director has announced special expert guidance programs for these achievers.
                 </p>
                 <Link
                   href="/academics"
                   className="inline-flex items-center gap-2.5 px-7 py-3.5 text-white font-semibold text-sm transition-all duration-300 hover:-translate-y-0.5"
-                  style={{ border: '1px solid rgba(217,184,105,0.4)' }}
+                  style={{ border: '1px solid rgba(34,211,238,0.45)' }}
                 >
                   <svg className="w-4 h-4" fill="none" stroke={theme.brassLight} viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -967,7 +959,7 @@ export default function HomePage() {
       {/* ══════════════════════════════════════════════════════
           STUDENT ACTIVITIES GALLERY
       ══════════════════════════════════════════════════════ */}
-      <section className="relative py-16 sm:py-20 lg:py-24" style={{ background: theme.paper }}>
+      <section className="rsk-defer relative py-16 sm:py-20 lg:py-24" style={{ background: theme.paper }}>
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-14">
             <Eyebrow>Campus Life</Eyebrow>
@@ -1012,7 +1004,7 @@ export default function HomePage() {
       {/* ══════════════════════════════════════════════════════
           FINAL CTA
       ══════════════════════════════════════════════════════ */}
-      <section className="relative py-16 sm:py-20 lg:py-24 text-white" style={{ background: theme.ink }}>
+      <section className="rsk-defer relative py-16 sm:py-20 lg:py-24 text-white" style={{ background: theme.ink }}>
         <div
           className="absolute inset-0 opacity-[0.04] pointer-events-none"
           style={{
@@ -1022,15 +1014,15 @@ export default function HomePage() {
         />
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
           <div className="flex justify-center mb-6">
-            <Seal size={50} tone="brass">
-              <span className="rsk-mono text-[9px] font-bold" style={{ color: theme.brassLight }}>2026-27</span>
+            <Seal size={58} tone="brass">
+              <span className="rsk-mono text-[9px] font-bold leading-none" style={{ color: theme.brassLight }}>2026-27</span>
             </Seal>
           </div>
           <Eyebrow invert>Admissions Open</Eyebrow>
           <h2 className="rsk-display text-3xl sm:text-4xl lg:text-5xl mb-5 leading-tight">
             Ready to Join Our School Community?
           </h2>
-          <p className="text-base sm:text-lg text-[#b7c2ba] mb-10 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-base sm:text-lg text-[#bae6fd] mb-10 max-w-2xl mx-auto leading-relaxed">
             Give your child the gift of quality education and holistic development. Start their journey with us today.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { schoolInfo, quickLinks } from '../lib/schoolData';
 
 /* ─────────────────────────────────────────────────────────
@@ -6,17 +7,17 @@ import { schoolInfo, quickLinks } from '../lib/schoolData';
    If you centralize these in a theme file, import from there instead.
 ───────────────────────────────────────────────────────── */
 const theme = {
-  ink: '#142822',
-  ink2: '#1c362d',
-  ink3: '#0e1f19',
-  paper: '#f5f6f0',
-  brass: '#a9832f',
-  brassLight: '#d9b869',
-  maroon: '#7a2333',
-  maroonLight: '#c9647a',
-  sage: '#4f7161',
-  inkMuted: '#9fb0a6',
-  line: 'rgba(217,184,105,0.16)',
+  ink: '#082f49',
+  ink2: '#0c4a6e',
+  ink3: '#062033',
+  paper: '#ffffff',
+  brass: '#0891b2',
+  brassLight: '#22d3ee',
+  maroon: '#0284c7',
+  maroonLight: '#7dd3fc',
+  sage: '#0d9488',
+  inkMuted: '#bae6fd',
+  line: 'rgba(34,211,238,0.2)',
 };
 
 function Seal({
@@ -69,7 +70,7 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="text-[#c3ccc5]" style={{ background: theme.ink }}>
+    <footer className="text-[#e0f2fe]" style={{ background: theme.ink }}>
       <style>{`
         .rsk-mono { font-family: var(--font-mono, ui-monospace, 'IBM Plex Mono', monospace); }
         .rsk-display { font-family: var(--font-display, 'Newsreader', ui-serif, Georgia, serif); }
@@ -111,7 +112,7 @@ export default function Footer() {
               <Link
                 href="/admissions/apply"
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 font-semibold text-sm text-white transition-all duration-300 hover:-translate-y-0.5"
-                style={{ background: theme.brass, boxShadow: '0 12px 26px -12px rgba(169,131,47,0.5)' }}
+                style={{ background: theme.brass, boxShadow: '0 12px 26px -12px rgba(8,145,178,0.5)' }}
               >
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
@@ -191,16 +192,18 @@ export default function Footer() {
             <div className="lg:col-span-2">
               <div className="flex items-center gap-3 mb-5">
                 <div className="w-12 h-12 rounded-full overflow-hidden bg-white flex items-center justify-center" style={{ border: `1px solid ${theme.line}` }}>
-                  <img
+                  <Image
                     src="/logo RSK best shcool in dehri rohtas.png"
                     alt="RSK Public School Logo"
+                    width={40}
+                    height={40}
                     className="w-10 h-10 object-contain"
                   />
                 </div>
                 <h3 className="rsk-display text-xl text-white">{schoolInfo.name}</h3>
               </div>
               <p className="text-sm mb-4 leading-relaxed">
-                <span className="font-semibold" style={{ color: theme.brassLight }}>Best CBSE School in Dehri on Sone</span>
+                <span className="font-semibold" style={{ color: theme.brassLight }}>CBSE Senior Secondary School in Dehri on Sone</span>
                 <br />
                 Affiliation No: {schoolInfo.affiliationNo}
                 <br />
@@ -216,15 +219,22 @@ export default function Footer() {
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.6} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.6} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                   </svg>
-                  <span>{schoolInfo.address}, {schoolInfo.pinCode}</span>
+                  <span>{schoolInfo.address} - {schoolInfo.pinCode}</span>
                 </div>
-                <div className="flex items-center gap-2.5">
-                  <svg className="w-4 h-4 shrink-0" fill="none" stroke={theme.brassLight} viewBox="0 0 24 24">
+                <div className="flex items-start gap-2.5">
+                  <svg className="w-4 h-4 shrink-0 mt-1" fill="none" stroke={theme.brassLight} viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.6} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
                   </svg>
-                  <a href={`tel:${schoolInfo.phone}`} className="rsk-footer-link">
-                    {schoolInfo.phone}
-                  </a>
+                  <div className="flex flex-wrap gap-x-2 gap-y-1">
+                    {schoolInfo.phone.split(',').map((num) => {
+                      const clean = num.trim();
+                      return (
+                        <a key={clean} href={`tel:+91${clean}`} className="rsk-footer-link">
+                          +91 {clean}
+                        </a>
+                      );
+                    })}
+                  </div>
                 </div>
                 <div className="flex items-center gap-2.5">
                   <svg className="w-4 h-4 shrink-0" fill="none" stroke={theme.brassLight} viewBox="0 0 24 24">
@@ -244,6 +254,7 @@ export default function Footer() {
                 <li><Link href="/about" className="rsk-footer-link inline-block">About Us</Link></li>
                 <li><Link href="/about/principal" className="rsk-footer-link inline-block">Principal&apos;s Message</Link></li>
                 <li><Link href="/academics" className="rsk-footer-link inline-block">CBSE Curriculum</Link></li>
+                <li><Link href="/students-achievements" className="rsk-footer-link inline-block">Students Achievements</Link></li>
                 <li><Link href="/teachers" className="rsk-footer-link inline-block">Our Teachers</Link></li>
                 <li><Link href="/online-tuition" className="rsk-footer-link inline-block">Online Tuition</Link></li>
                 <li><Link href="/non-academic" className="rsk-footer-link inline-block">Activities</Link></li>
@@ -282,7 +293,7 @@ export default function Footer() {
               <ul className="space-y-2.5 text-sm">
                 <li><Link href="/disclosure" className="rsk-footer-link inline-block font-semibold" style={{ color: theme.brassLight }}>Mandatory Disclosure</Link></li>
                 <li><Link href="/notice-board" className="rsk-footer-link inline-block">Notice Board</Link></li>
-                <li><Link href="/results-announcements" className="rsk-footer-link inline-block">Results &amp; Announcements</Link></li>
+                <li><Link href="/cbse-school-dehri-on-sone" className="rsk-footer-link inline-block">CBSE School in Dehri</Link></li>
                 <li><Link href="/parents" className="rsk-footer-link inline-block">Parent Experience</Link></li>
                 <li><Link href="/about/discipline" className="rsk-footer-link inline-block">School Rules</Link></li>
                 <li>
@@ -334,7 +345,7 @@ export default function Footer() {
             <p style={{ color: theme.inkMuted }}>
               © {currentYear} {schoolInfo.name}. All Rights Reserved.
             </p>
-            <p className="mt-2 text-xs" style={{ color: '#6f7d73' }}>
+            <p className="mt-2 text-xs" style={{ color: '#7dd3fc' }}>
               Best CBSE School in Dehri on Sone — Excellence in Education Since {schoolInfo.establishedYear}
             </p>
           </div>

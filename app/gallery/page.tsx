@@ -6,12 +6,13 @@ import Button from '@/app/components/Button';
 
 export const metadata: Metadata = {
   title: "Photo & Video Gallery",
-  description: "Explore our school gallery showcasing events, activities, achievements, and campus life at RSK Public School.",
+  description: "Explore the photo and video gallery of events, activities, achievements, and campus life at RSK Public School, Dehri on Sone.",
+  alternates: { canonical: '/gallery' },
 };
 
 export default function GalleryPage() {
   return (
-    <div className="min-h-screen bg-gray-50 py-16">
+    <div className="min-h-screen bg-sky-50/40 py-16">
       <div className="container mx-auto px-4">
         <SectionTitle centered subtitle="Capturing Moments, Creating Memories">
           School Gallery
@@ -75,35 +76,35 @@ export default function GalleryPage() {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/30 group-hover:opacity-75 transition-opacity pointer-events-none" />
 
                 {/* Top Badge */}
-                <div className="absolute top-3.5 left-3.5 inline-flex items-center gap-1.5 bg-blue-600/90 backdrop-blur-md text-white text-xs font-semibold px-3 py-1 rounded-full shadow-lg border border-blue-400/30 pointer-events-none">
+                <div className="absolute top-3.5 left-3.5 inline-flex items-center gap-1.5 bg-cyan-600/90 backdrop-blur-md text-white text-xs font-semibold px-3 py-1 rounded-full shadow-lg border border-cyan-400/30 pointer-events-none">
                   <span>📷 Photo Gallery</span>
                 </div>
 
                 {/* Center Floating Gallery Icon & Callout */}
                 <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                  <div className="px-4 py-2.5 rounded-2xl bg-slate-900/85 backdrop-blur-md text-white flex items-center gap-2.5 shadow-2xl border border-white/20 group-hover:scale-105 group-hover:bg-blue-600/90 transition-all duration-300">
+                  <div className="px-4 py-2.5 rounded-2xl bg-slate-900/85 backdrop-blur-md text-white flex items-center gap-2.5 shadow-2xl border border-white/20 group-hover:scale-105 group-hover:bg-cyan-600/90 transition-all duration-300">
                     {/* Gallery Stack Icon */}
-                    <div className="w-8 h-8 rounded-full bg-blue-500/80 flex items-center justify-center">
+                    <div className="w-8 h-8 rounded-full bg-cyan-500/80 flex items-center justify-center">
                       <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
                       </svg>
                     </div>
                     <div className="text-left">
                       <p className="text-xs font-extrabold leading-tight">Explore Photo Albums</p>
-                      <p className="text-[10px] text-blue-200">11 Categories • 40+ HD Photos</p>
+                      <p className="text-[10px] text-sky-200">11 Categories • 40+ HD Photos</p>
                     </div>
                   </div>
                 </div>
 
                 {/* Bottom Overlay Label */}
                 <div className="absolute bottom-3 left-4 right-4 text-white text-left pointer-events-none">
-                  <span className="text-[11px] text-blue-200 font-medium">Labs • Events • Smart Classrooms • Sports</span>
+                  <span className="text-[11px] text-sky-200 font-medium">Labs • Events • Smart Classrooms • Sports</span>
                 </div>
               </Link>
 
               <CardBody className="text-center flex-1 flex flex-col justify-between p-6">
                 <div>
-                  <h3 className="text-2xl font-bold text-gray-900 mb-2.5 group-hover:text-blue-600 transition-colors">Photo Gallery</h3>
+                  <h3 className="text-2xl font-bold text-gray-900 mb-2.5 group-hover:text-cyan-600 transition-colors">Photo Gallery</h3>
                   <p className="text-gray-600 mb-6 text-sm leading-relaxed">
                     Browse interactive albums covering science labs, smart classrooms, annual day functions, sports meets, 
                     NCC drills, and vibrant campus life.
@@ -227,8 +228,8 @@ export default function GalleryPage() {
             <h3 className="text-2xl font-bold text-gray-900 mb-6 text-center">Gallery Categories</h3>
             <div className="grid md:grid-cols-3 gap-4">
               <div className="p-4 bg-white rounded-lg shadow-soft text-center">
-                <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-3">
-                  <svg className="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div className="w-12 h-12 bg-sky-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                  <svg className="w-6 h-6 text-cyan-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                   </svg>
                 </div>
@@ -243,16 +244,16 @@ export default function GalleryPage() {
                 <h4 className="font-semibold text-gray-900">Sports Day</h4>
               </div>
               <div className="p-4 bg-white rounded-lg shadow-soft text-center">
-                <div className="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-3">
-                  <svg className="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div className="w-12 h-12 bg-cyan-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                  <svg className="w-6 h-6 text-cyan-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
                   </svg>
                 </div>
                 <h4 className="font-semibold text-gray-900">Cultural Programs</h4>
               </div>
               <div className="p-4 bg-white rounded-lg shadow-soft text-center">
-                <div className="w-12 h-12 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-3">
-                  <svg className="w-6 h-6 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div className="w-12 h-12 bg-sky-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                  <svg className="w-6 h-6 text-cyan-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
                   </svg>
                 </div>
@@ -267,8 +268,8 @@ export default function GalleryPage() {
                 <h4 className="font-semibold text-gray-900">Classroom Activities</h4>
               </div>
               <div className="p-4 bg-white rounded-lg shadow-soft text-center">
-                <div className="w-12 h-12 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-3">
-                  <svg className="w-6 h-6 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div className="w-12 h-12 bg-cyan-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                  <svg className="w-6 h-6 text-cyan-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
                   </svg>
                 </div>

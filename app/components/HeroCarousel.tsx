@@ -6,14 +6,14 @@ import Link from 'next/link';
 
 /* ── Shared with page theme tokens ── */
 const T = {
-  ink: '#142822',
-  ink2: '#1c362d',
-  ink3: '#0e1f19',
-  paper: '#f5f6f0',
-  brass: '#a9832f',
-  brassLight: '#d9b869',
-  maroon: '#7a2333',
-  line: '#ddd6c4',
+  ink: '#082f49',
+  ink2: '#0c4a6e',
+  ink3: '#062033',
+  paper: '#ffffff',
+  brass: '#0891b2',
+  brassLight: '#22d3ee',
+  maroon: '#0284c7',
+  line: '#bae6fd',
 };
 
 export interface SlideItem {
@@ -43,16 +43,23 @@ const HERO_SLIDES: SlideItem[] = [
 const AUTO_ADVANCE_MS = 4500;
 const MIN_SWIPE_PX = 50;
 
-const navBtnStyle: React.CSSProperties = { background: 'rgba(20,40,34,0.7)', border: `1px solid ${T.brass}` };
+const navBtnStyle: React.CSSProperties = { background: 'rgba(8,47,73,0.75)', border: `1px solid ${T.brassLight}` };
 
 export default function HeroCarousel() {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [fullscreen, setFullscreen] = useState(false);
   const [touchStart, setTouchStart] = useState<number | null>(null);
+  const [hasAdvanced, setHasAdvanced] = useState(false);
 
-  const next = useCallback(() => setIndex((p) => (p + 1) % HERO_SLIDES.length), []);
-  const prev = useCallback(() => setIndex((p) => (p - 1 + HERO_SLIDES.length) % HERO_SLIDES.length), []);
+  const next = useCallback(() => {
+    setHasAdvanced(true);
+    setIndex((p) => (p + 1) % HERO_SLIDES.length);
+  }, []);
+  const prev = useCallback(() => {
+    setHasAdvanced(true);
+    setIndex((p) => (p - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
+  }, []);
 
   useEffect(() => {
     if (paused || fullscreen) return;
@@ -75,7 +82,7 @@ export default function HeroCarousel() {
       {/* Main frame — ink ledger card, brass ring instead of blue glow */}
       <div
         className="relative w-full rounded-2xl md:rounded-3xl overflow-hidden shadow-2xl transition-all duration-300"
-        style={{ background: T.ink3, border: `1px solid ${T.brass}55`, boxShadow: '0 30px 70px -30px rgba(14,31,25,0.6)' }}
+        style={{ background: T.ink3, border: `1px solid ${T.brass}55`, boxShadow: '0 30px 70px -30px rgba(8,47,73,0.55)' }}
         onTouchStart={(e) => setTouchStart(e.targetTouches[0].clientX)}
         onTouchEnd={(e) => onTouchEnd(e.changedTouches[0].clientX)}
       >
@@ -88,9 +95,8 @@ export default function HeroCarousel() {
                 className={`absolute inset-0 transition-opacity duration-700 ease-in-out flex items-center justify-center p-1 sm:p-2 ${idx === index ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'
                   }`}
               >
-                {/* Only mount the active slide + its neighbors, so we're not paying
-                   the decode/layout cost of 11 offscreen images at once. */}
-                {Math.abs(idx - index) <= 1 || (idx === 0 && index === HERO_SLIDES.length - 1) || (idx === HERO_SLIDES.length - 1 && index === 0) ? (
+                {/* Initially mount only the active slide so first load fetches 1 image instead of 3. */}
+                {idx === index || (hasAdvanced && (Math.abs(idx - index) <= 1 || (idx === 0 && index === HERO_SLIDES.length - 1) || (idx === HERO_SLIDES.length - 1 && index === 0))) ? (
                   <Image
                     src={slide.src}
                     alt={slide.alt}
@@ -98,6 +104,7 @@ export default function HeroCarousel() {
                     sizes="(max-width: 768px) 100vw, 800px"
                     className="object-contain rounded-xl sm:rounded-2xl"
                     priority={idx === 0}
+                    quality={70}
                   />
                 ) : null}
               </div>
@@ -152,22 +159,26 @@ export default function HeroCarousel() {
 
         {/* Bottom strip: indicators + gallery CTA */}
         <div className="px-3 sm:px-4 py-2.5 flex items-center justify-between gap-2" style={{ background: T.ink2, borderTop: `1px solid ${T.brass}33` }}>
-          <div className="flex items-center gap-1.5 overflow-x-auto py-1">
+          <div className="flex items-center overflow-x-auto py-0.5">
             {HERO_SLIDES.map((slide, idx) => (
               <button
                 key={slide.id}
                 onClick={() => setIndex(idx)}
-                className="transition-all duration-300 rounded-full"
-                style={{ width: idx === index ? 24 : 8, height: 8, background: idx === index ? T.brassLight : `${T.brass}55` }}
+                className="min-w-[24px] min-h-[24px] flex items-center justify-center p-1"
                 aria-label={`Go to slide ${idx + 1}`}
-              />
+              >
+                <span
+                  className="block transition-all duration-300 rounded-full"
+                  style={{ width: idx === index ? 20 : 8, height: 8, background: idx === index ? T.brassLight : `${T.brass}77` }}
+                />
+              </button>
             ))}
           </div>
 
           <Link
             href="/gallery"
-            className="group/cta inline-flex items-center gap-1.5 px-3 py-1.5 text-white text-xs font-semibold rounded-lg transition-all hover:-translate-y-0.5 flex-shrink-0"
-            style={{ background: T.brass }}
+            className="group/cta inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-lg transition-all hover:-translate-y-0.5 flex-shrink-0"
+            style={{ background: T.brassLight, color: T.ink }}
           >
             <span>Check Full Gallery</span>
             <svg className="w-3.5 h-3.5 transform group-hover/cta:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">

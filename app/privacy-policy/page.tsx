@@ -2,13 +2,14 @@ import { Metadata } from 'next';
 import { schoolInfo } from '../lib/schoolData';
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy - RSK Public School Dehri on Sone',
-  description: 'Privacy Policy of RSK Public School, best CBSE school in Dehri on Sone. Learn how we protect and handle your personal information.',
+  title: 'Privacy Policy',
+  description: 'Privacy Policy of RSK Public School, Bastipur, Dehri on Sone, Bihar.',
+  alternates: { canonical: '/privacy-policy' },
 };
 
 export default function PrivacyPolicyPage() {
   return (
-    <div className="min-h-screen bg-gray-50 py-12">
+    <div className="min-h-screen bg-sky-50/40 py-12">
       <div className="container mx-auto px-4 max-w-4xl">
         <div className="bg-white rounded-lg shadow-lg p-8">
           <div className="text-center mb-8">
@@ -112,7 +113,7 @@ export default function PrivacyPolicyPage() {
               <p className="text-gray-700 mb-4">
                 If you have any questions about this Privacy Policy or our data practices, please contact us:
               </p>
-              <div className="bg-blue-50 p-4 rounded-lg">
+              <div className="bg-sky-50 p-4 rounded-lg">
                 <p className="text-gray-800 font-semibold">{schoolInfo.name}</p>
                 <p className="text-gray-700">{schoolInfo.address}, {schoolInfo.pinCode}</p>
                 <p className="text-gray-700">Phone: {schoolInfo.phone}</p>

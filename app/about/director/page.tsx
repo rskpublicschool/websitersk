@@ -5,12 +5,13 @@ import { Card, CardBody } from '@/app/components/Card';
 
 export const metadata: Metadata = {
   title: "Director's Message",
-  description: "Read the inspiring message from our Director about the vision and mission of RSK Public School.",
+  description: "Read the message from Shri Anand Singh, Director of RSK Public School, Bastipur, Dehri on Sone, Bihar.",
+  alternates: { canonical: '/about/director' },
 };
 
 export default function DirectorPage() {
   return (
-    <div className="min-h-screen bg-gray-50 py-16">
+    <div className="min-h-screen bg-sky-50/40 py-16">
       <div className="container mx-auto px-4">
         <SectionTitle centered subtitle="Leadership and Vision">
           Director&apos;s Message
@@ -39,7 +40,7 @@ export default function DirectorPage() {
                 <div className="md:col-span-2">
                   <div className="prose prose-lg max-w-none">
                     <p className="text-gray-700 leading-relaxed mb-4">
-                      <span className="text-5xl text-blue-600 float-left mr-3 mt-1 font-serif">&ldquo;</span>
+                      <span className="text-5xl text-cyan-600 float-left mr-3 mt-1 font-serif">&ldquo;</span>
                       It gives me immense pleasure to welcome you to R.S.K Public School, a premier educational institution 
                       committed to nurturing young minds and building future leaders.
                     </p>
@@ -81,7 +82,7 @@ export default function DirectorPage() {
                       I wish all our students success in their endeavors and encourage them to make the most of the 
                       opportunities provided to them. Remember, education is the most powerful tool you can use to 
                       change the world.
-                      <span className="text-5xl text-blue-600 ml-1 font-serif">&rdquo;</span>
+                      <span className="text-5xl text-cyan-600 ml-1 font-serif">&rdquo;</span>
                     </p>
                   </div>
                 </div>
@@ -89,16 +90,16 @@ export default function DirectorPage() {
 
               <div className="border-t pt-8 mt-8">
                 <div className="grid md:grid-cols-3 gap-6">
-                  <div className="text-center p-6 bg-blue-50 rounded-lg">
-                    <div className="text-3xl font-bold text-blue-600 mb-2">20+</div>
+                  <div className="text-center p-6 bg-sky-50 rounded-lg">
+                    <div className="text-3xl font-bold text-cyan-600 mb-2">20+</div>
                     <div className="text-gray-700 font-medium">Years of Leadership</div>
                   </div>
                   <div className="text-center p-6 bg-green-50 rounded-lg">
                     <div className="text-3xl font-bold text-green-600 mb-2">Excellence</div>
                     <div className="text-gray-700 font-medium">In Education</div>
                   </div>
-                  <div className="text-center p-6 bg-amber-50 rounded-lg">
-                    <div className="text-3xl font-bold text-amber-600 mb-2">Vision</div>
+                  <div className="text-center p-6 bg-sky-50 rounded-lg">
+                    <div className="text-3xl font-bold text-cyan-700 mb-2">Vision</div>
                     <div className="text-gray-700 font-medium">For Future</div>
                   </div>
                 </div>

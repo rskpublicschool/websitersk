@@ -5,8 +5,9 @@ import VisitorCounterRobust from '@/app/components/VisitorCounterRobust';
 import { mandatoryDocuments, schoolInfo } from '@/app/lib/schoolData';
 
 export const metadata: Metadata = {
-  title: "Mandatory Disclosure - CBSE Requirements",
-  description: "Complete mandatory disclosure information as per CBSE norms including documents, certificates, and compliance reports.",
+  title: "Mandatory Public Disclosure - CBSE Affiliation 331083",
+  description: "Official CBSE Mandatory Public Disclosure for RSK Public School, Bastipur, Dehri on Sone (Affiliation No. 331083, School Code 66831): certificates, fee structure, safety, and trust documents.",
+  alternates: { canonical: '/disclosure' },
 };
 
 export default function DisclosurePage() {
@@ -20,7 +21,7 @@ export default function DisclosurePage() {
   }, {} as Record<string, typeof mandatoryDocuments>);
 
   return (
-    <div className="min-h-screen bg-gray-50 py-16">
+    <div className="min-h-screen bg-sky-50/40 py-16">
       <div className="container mx-auto px-4">
         <SectionTitle centered subtitle="Complete Information as per CBSE Norms">
           Mandatory Disclosure
@@ -84,8 +85,8 @@ export default function DisclosurePage() {
             <Card key={category}>
               <CardHeader>
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
-                    <svg className="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <div className="w-10 h-10 bg-sky-100 rounded-lg flex items-center justify-center">
+                    <svg className="w-5 h-5 text-cyan-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                     </svg>
                   </div>
@@ -97,7 +98,7 @@ export default function DisclosurePage() {
                   {docs.map((doc) => (
                     <div
                       key={doc.id}
-                      className="flex items-center justify-between p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors"
+                      className="flex items-center justify-between p-4 bg-sky-50/40 rounded-lg hover:bg-gray-100 transition-colors"
                     >
                       <div className="flex items-center gap-3 flex-1">
                         <svg className="w-8 h-8 text-red-600 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
@@ -114,7 +115,7 @@ export default function DisclosurePage() {
                         href={doc.fileUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors text-sm font-medium"
+                        className="flex items-center gap-2 px-4 py-2 bg-cyan-600 text-white rounded-lg hover:bg-cyan-700 transition-colors text-sm font-medium"
                       >
                         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
@@ -138,16 +139,16 @@ export default function DisclosurePage() {
                 <div>
                   <h4 className="font-semibold text-gray-900 mb-3">Faculty & Staff</h4>
                   <div className="grid md:grid-cols-3 gap-4">
-                    <div className="p-4 bg-blue-50 rounded-lg">
-                      <div className="text-2xl font-bold text-blue-600 mb-1">50+</div>
+                    <div className="p-4 bg-sky-50 rounded-lg">
+                      <div className="text-2xl font-bold text-cyan-600 mb-1">50+</div>
                       <div className="text-sm text-gray-700">Total Faculty Members</div>
                     </div>
                     <div className="p-4 bg-green-50 rounded-lg">
                       <div className="text-2xl font-bold text-green-600 mb-1">100%</div>
                       <div className="text-sm text-gray-700">Qualified Teachers</div>
                     </div>
-                    <div className="p-4 bg-amber-50 rounded-lg">
-                      <div className="text-2xl font-bold text-amber-600 mb-1">20+</div>
+                    <div className="p-4 bg-sky-50 rounded-lg">
+                      <div className="text-2xl font-bold text-cyan-700 mb-1">20+</div>
                       <div className="text-sm text-gray-700">Support Staff</div>
                     </div>
                   </div>
@@ -239,9 +240,9 @@ export default function DisclosurePage() {
           </Card>
 
           {/* Important Notice */}
-          <div className="bg-blue-50 border-l-4 border-blue-600 p-6 rounded-lg">
+          <div className="bg-sky-50 border-l-4 border-cyan-600 p-6 rounded-lg">
             <div className="flex gap-3">
-              <svg className="w-6 h-6 text-blue-600 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+              <svg className="w-6 h-6 text-cyan-600 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
                 <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clipRule="evenodd" />
               </svg>
               <div>
@@ -255,7 +256,7 @@ export default function DisclosurePage() {
           </div>
 
           {/* Website Visitor Statistics */}
-          <div className="bg-gradient-to-r from-green-50 to-blue-50 border border-green-200 p-6 rounded-lg">
+          <div className="bg-gradient-to-r from-green-50 to-sky-50 border border-green-200 p-6 rounded-lg">
             <div className="flex gap-3 items-center">
               <svg className="w-6 h-6 text-green-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />

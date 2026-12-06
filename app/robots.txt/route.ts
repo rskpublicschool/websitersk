@@ -1,22 +1,18 @@
 import { NextResponse } from 'next/server';
+import { SITE_URL } from '../lib/schoolData';
 
 export async function GET() {
   const robotsTxt = `User-agent: *
 Allow: /
+Disallow: /api/
 
-# Sitemap
-Sitemap: https://rskpublicschool.edu.in/sitemap.xml
-
-# Crawl-delay for respectful crawling
-Crawl-delay: 1
-
-# Allow all search engines to index our school website
-# RSK Public School - Best CBSE School in Dehri on Sone, Bihar
+Sitemap: ${SITE_URL}/sitemap.xml
 `;
 
   return new NextResponse(robotsTxt, {
     headers: {
       'Content-Type': 'text/plain',
+      'Cache-Control': 'public, max-age=86400, stale-while-revalidate=3600',
     },
   });
 }

@@ -5,8 +5,8 @@ import React, { useState, useEffect } from 'react';
 const APPS_SCRIPT_URL =
   'https://script.google.com/macros/s/AKfycbyE-tLhZAjWSY0aCKkbMp7fTxD4ffPSUGBAi8_6ksRDDjXdKoAj3QI-zE3TtZlsPM2D/exec';
 
-export default function AdmissionPopup() {
-  const [isOpen, setIsOpen] = useState(false);
+export default function AdmissionPopup({ defaultOpen = false }: { defaultOpen?: boolean } = {}) {
+  const [isOpen, setIsOpen] = useState(defaultOpen);
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [submitted, setSubmitted] = useState(false);
@@ -128,7 +128,7 @@ export default function AdmissionPopup() {
           </div>
 
           {/* Compact Bottom Form & Action Section */}
-          <div className="p-3.5 sm:p-4 bg-gradient-to-b from-amber-50/50 via-white to-slate-50 border-t border-amber-100">
+          <div className="p-3.5 sm:p-4 bg-gradient-to-b from-sky-50/50 via-white to-slate-50 border-t border-sky-100">
             {!submitted ? (
               <form onSubmit={handleSubmit} className="space-y-2">
                 <div className="text-center">
@@ -149,7 +149,7 @@ export default function AdmissionPopup() {
                         if (errorMessage) setErrorMessage('');
                       }}
                       placeholder="Enter Parent / Student Full Name *"
-                      className="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-xs sm:text-sm focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none text-slate-900 font-semibold shadow-2xs transition-all placeholder:text-slate-400 placeholder:font-normal"
+                      className="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-xs sm:text-sm focus:ring-2 focus:ring-cyan-600 focus:border-cyan-600 outline-none text-slate-900 font-semibold shadow-2xs transition-all placeholder:text-slate-400 placeholder:font-normal"
                     />
                   </div>
 
@@ -169,14 +169,14 @@ export default function AdmissionPopup() {
                           if (errorMessage) setErrorMessage('');
                         }}
                         placeholder="10-digit mobile number *"
-                        className="w-full pl-11 pr-3 py-2.5 bg-white border border-slate-300 rounded-xl text-xs sm:text-sm focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none text-slate-900 font-bold shadow-2xs transition-all placeholder:text-slate-400 placeholder:font-normal"
+                        className="w-full pl-11 pr-3 py-2.5 bg-white border border-slate-300 rounded-xl text-xs sm:text-sm focus:ring-2 focus:ring-cyan-600 focus:border-cyan-600 outline-none text-slate-900 font-bold shadow-2xs transition-all placeholder:text-slate-400 placeholder:font-normal"
                       />
                     </div>
 
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="w-full sm:w-auto px-5 py-2.5 bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 hover:from-amber-600 hover:to-orange-600 text-slate-950 font-black text-xs sm:text-sm rounded-xl shadow-md hover:shadow-amber-500/30 transform active:scale-95 transition-all duration-200 flex items-center justify-center gap-1.5 cursor-pointer border border-amber-400 disabled:opacity-50 shrink-0"
+                      className="w-full sm:w-auto px-5 py-2.5 bg-gradient-to-r from-cyan-600 via-orange-500 to-cyan-700 hover:from-cyan-700 hover:to-orange-600 text-slate-950 font-black text-xs sm:text-sm rounded-xl shadow-md hover:shadow-cyan-600/30 transform active:scale-95 transition-all duration-200 flex items-center justify-center gap-1.5 cursor-pointer border border-amber-400 disabled:opacity-50 shrink-0"
                     >
                       {isSubmitting ? (
                         <span>Sending...</span>
@@ -199,7 +199,7 @@ export default function AdmissionPopup() {
               </form>
             ) : (
               <div className="py-2 text-center space-y-2 animate-fadeIn">
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-100 text-emerald-800 font-extrabold text-xs rounded-full">
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-cyan-100 text-teal-800 font-extrabold text-xs rounded-full">
                   <span>🎉 Thanks {name}! Request Submitted</span>
                 </div>
                 <p className="text-xs text-slate-600 font-medium">
@@ -208,7 +208,7 @@ export default function AdmissionPopup() {
                 <div className="flex flex-col sm:flex-row gap-2 pt-1">
                   <button
                     onClick={handleWhatsAppRedirect}
-                    className="flex-1 py-2.5 px-3 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs rounded-xl shadow-sm transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                    className="flex-1 py-2.5 px-3 bg-teal-600 hover:bg-teal-700 text-white font-extrabold text-xs rounded-xl shadow-sm transition-all flex items-center justify-center gap-1.5 cursor-pointer"
                   >
                     <span>💬 Chat on WhatsApp Now</span>
                   </button>

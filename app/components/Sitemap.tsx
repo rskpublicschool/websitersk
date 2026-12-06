@@ -80,7 +80,7 @@ export default function Sitemap() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
           {sitemapData.map((section, index) => (
             <div key={index} className="bg-white rounded-lg p-4 shadow-sm border border-gray-200">
-              <h3 className="text-lg font-semibold text-blue-800 mb-3 border-b border-blue-100 pb-2">
+              <h3 className="text-lg font-semibold text-sky-800 mb-3 border-b border-sky-100 pb-2">
                 {section.title}
               </h3>
               <ul className="space-y-2">
@@ -88,9 +88,9 @@ export default function Sitemap() {
                   <li key={linkIndex}>
                     <Link
                       href={link.href}
-                      className="text-sm text-gray-700 hover:text-blue-600 hover:underline transition-colors flex items-center"
+                      className="text-sm text-gray-700 hover:text-cyan-600 hover:underline transition-colors flex items-center"
                     >
-                      <svg className="w-3 h-3 mr-2 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <svg className="w-3 h-3 mr-2 text-cyan-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                       </svg>
                       {link.label}
@@ -104,8 +104,8 @@ export default function Sitemap() {
         
         {/* SEO Keywords Section */}
         <div className="mt-8 text-center">
-          <div className="bg-blue-50 rounded-lg p-4 border border-blue-200">
-            <h3 className="text-lg font-semibold text-blue-800 mb-2">Find Us For</h3>
+          <div className="bg-sky-50 rounded-lg p-4 border border-sky-200">
+            <h3 className="text-lg font-semibold text-sky-800 mb-2">Find Us For</h3>
             <p className="text-sm text-gray-700 leading-relaxed">
               Best CBSE School in Dehri on Sone • Top School in Dehri on Sone • Best School in Dehri on Sone • 
               CBSE Admission Dehri • Quality Education Bihar • School Admission 2026-27 • 

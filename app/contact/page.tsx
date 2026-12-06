@@ -75,7 +75,7 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 py-16">
+    <div className="min-h-screen bg-sky-50/40 py-16">
       <div className="container mx-auto px-4">
         <SectionTitle centered subtitle="We're here to help and answer any questions">
           Contact Us
@@ -94,8 +94,8 @@ export default function ContactPage() {
                   {/* Address */}
                   <div>
                     <div className="flex items-center gap-3 mb-3">
-                      <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                        <svg className="w-5 h-5 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                      <div className="w-10 h-10 bg-sky-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                        <svg className="w-5 h-5 text-cyan-600" fill="currentColor" viewBox="0 0 20 20">
                           <path fillRule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clipRule="evenodd" />
                         </svg>
                       </div>
@@ -117,7 +117,7 @@ export default function ContactPage() {
                       </div>
                       <h4 className="font-semibold text-gray-900">Phone</h4>
                     </div>
-                    <a href={`tel:${schoolInfo.phone}`} className="text-gray-700 hover:text-blue-600 ml-[3.25rem]">
+                    <a href={`tel:${schoolInfo.phone}`} className="text-gray-700 hover:text-cyan-600 ml-[3.25rem]">
                       {schoolInfo.phone}
                     </a>
                   </div>
@@ -125,15 +125,15 @@ export default function ContactPage() {
                   {/* Email */}
                   <div>
                     <div className="flex items-center gap-3 mb-3">
-                      <div className="w-10 h-10 bg-amber-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                        <svg className="w-5 h-5 text-amber-600" fill="currentColor" viewBox="0 0 20 20">
+                      <div className="w-10 h-10 bg-sky-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                        <svg className="w-5 h-5 text-cyan-700" fill="currentColor" viewBox="0 0 20 20">
                           <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" />
                           <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
                         </svg>
                       </div>
                       <h4 className="font-semibold text-gray-900">Email</h4>
                     </div>
-                    <a href={`mailto:${schoolInfo.email}`} className="text-gray-700 hover:text-blue-600 ml-[3.25rem] break-all">
+                    <a href={`mailto:${schoolInfo.email}`} className="text-gray-700 hover:text-cyan-600 ml-[3.25rem] break-all">
                       {schoolInfo.email}
                     </a>
                   </div>
@@ -141,8 +141,8 @@ export default function ContactPage() {
                   {/* Office Hours */}
                   <div>
                     <div className="flex items-center gap-3 mb-3">
-                      <div className="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                        <svg className="w-5 h-5 text-purple-600" fill="currentColor" viewBox="0 0 20 20">
+                      <div className="w-10 h-10 bg-cyan-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                        <svg className="w-5 h-5 text-cyan-600" fill="currentColor" viewBox="0 0 20 20">
                           <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clipRule="evenodd" />
                         </svg>
                       </div>
@@ -218,7 +218,7 @@ export default function ContactPage() {
                             required
                             value={form.name}
                             onChange={handleChange}
-                            className="w-full px-4 py-3 bg-white text-gray-900 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-transparent outline-none transition-all placeholder:text-gray-400"
+                            className="w-full px-4 py-3 bg-white text-gray-900 border border-gray-300 rounded-lg focus:ring-2 focus:ring-cyan-600 focus:border-transparent outline-none transition-all placeholder:text-gray-400"
                             placeholder="Enter your name"
                           />
                         </div>
@@ -233,7 +233,7 @@ export default function ContactPage() {
                             required
                             value={form.email}
                             onChange={handleChange}
-                            className="w-full px-4 py-3 bg-white text-gray-900 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-transparent outline-none transition-all placeholder:text-gray-400"
+                            className="w-full px-4 py-3 bg-white text-gray-900 border border-gray-300 rounded-lg focus:ring-2 focus:ring-cyan-600 focus:border-transparent outline-none transition-all placeholder:text-gray-400"
                             placeholder="your.email@example.com"
                           />
                         </div>
@@ -251,7 +251,7 @@ export default function ContactPage() {
                             required
                             value={form.phone}
                             onChange={handleChange}
-                            className="w-full px-4 py-3 bg-white text-gray-900 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-transparent outline-none transition-all placeholder:text-gray-400"
+                            className="w-full px-4 py-3 bg-white text-gray-900 border border-gray-300 rounded-lg focus:ring-2 focus:ring-cyan-600 focus:border-transparent outline-none transition-all placeholder:text-gray-400"
                             placeholder="+91 98765 43210"
                           />
                         </div>
@@ -265,7 +265,7 @@ export default function ContactPage() {
                             required
                             value={form.subject}
                             onChange={handleChange}
-                            className="w-full px-4 py-3 bg-white text-gray-900 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-transparent outline-none transition-all"
+                            className="w-full px-4 py-3 bg-white text-gray-900 border border-gray-300 rounded-lg focus:ring-2 focus:ring-cyan-600 focus:border-transparent outline-none transition-all"
                           >
                             <option value="">Select a subject</option>
                             <option value="admission">Admission Enquiry</option>
@@ -288,7 +288,7 @@ export default function ContactPage() {
                           rows={6}
                           value={form.message}
                           onChange={handleChange}
-                          className="w-full px-4 py-3 bg-white text-gray-900 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-transparent outline-none transition-all resize-none placeholder:text-gray-400"
+                          className="w-full px-4 py-3 bg-white text-gray-900 border border-gray-300 rounded-lg focus:ring-2 focus:ring-cyan-600 focus:border-transparent outline-none transition-all resize-none placeholder:text-gray-400"
                           placeholder="Tell us more about your enquiry..."
                         />
                       </div>
@@ -301,7 +301,7 @@ export default function ContactPage() {
                           required
                           checked={form.consent}
                           onChange={handleChange}
-                          className="mt-1 w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-600"
+                          className="mt-1 w-4 h-4 text-cyan-600 border-gray-300 rounded focus:ring-cyan-600"
                         />
                         <label htmlFor="consent" className="text-sm text-gray-700">
                           I agree to the collection and processing of my personal data for the purpose of responding to my enquiry.
@@ -331,7 +331,7 @@ export default function ContactPage() {
                     </form>
 
                     {/* Note */}
-                    <div className="mt-6 p-4 bg-blue-50 rounded-lg border border-blue-100">
+                    <div className="mt-6 p-4 bg-sky-50 rounded-lg border border-sky-100">
                       <p className="text-sm text-gray-700">
                         <strong>Note:</strong> For urgent matters, please call us directly at {schoolInfo.phone}.
                         We typically respond to enquiries within 24-48 hours during working days.
@@ -349,29 +349,29 @@ export default function ContactPage() {
                 <CardBody className="p-0">
                   <div className="w-full h-96 rounded-b-xl overflow-hidden">
                     <iframe
-                      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3602.123456789!2d84.123456789!3d25.123456789!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sRSK%20Public%20School%20Dehri!5e0!3m2!1sen!2sin!4v1645123456789!5m2!1sen!2sin"
+                      src="https://maps.google.com/maps?q=RSK%20Public%20School%2C%20Bastipur%2C%20Dehri%20on%20Sone%2C%20Bihar%20821305&t=&z=15&ie=UTF8&iwloc=&output=embed"
                       width="100%"
                       height="100%"
                       style={{ border: 0 }}
                       allowFullScreen
                       loading="lazy"
                       referrerPolicy="no-referrer-when-downgrade"
-                      title="RSK Public School Location - Dehri"
+                      title="RSK Public School Campus Location - Bastipur, Dehri on Sone, Bihar"
                     />
                   </div>
-                  <div className="p-4 bg-gray-50 border-t">
+                  <div className="p-4 bg-sky-50/40 border-t">
                     <div className="flex items-center justify-between">
                       <div>
                         <p className="text-sm text-gray-600 mb-1">
-                          {schoolInfo.address}, {schoolInfo.pinCode}
+                          {schoolInfo.address} - {schoolInfo.pinCode}
                         </p>
-                        <p className="text-xs text-gray-500">RSK Public School, Dehri</p>
+                        <p className="text-xs text-gray-500">RSK Public School, Bastipur, Dehri on Sone</p>
                       </div>
                       <a
-                        href="https://share.google/cZgZBVHTF5lf2sPnh"
+                        href="https://maps.google.com/?q=RSK+Public+School+Bastipur+Dehri+on+Sone+Bihar+821305"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 text-blue-600 hover:text-blue-700 font-medium text-sm px-3 py-2 bg-white rounded-lg border hover:bg-blue-50 transition-colors"
+                        className="inline-flex items-center gap-2 text-cyan-600 hover:text-cyan-700 font-medium text-sm px-3 py-2 bg-white rounded-lg border hover:bg-sky-50 transition-colors"
                       >
                         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />

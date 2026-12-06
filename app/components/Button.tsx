@@ -23,9 +23,9 @@ export default function Button({
   const baseStyles = 'inline-flex items-center justify-center font-medium rounded-lg transition-all duration-200 whitespace-nowrap min-h-[44px] w-full sm:w-auto';
   
   const variantStyles = {
-    primary: 'bg-blue-600 hover:bg-blue-700 text-white shadow-md hover:shadow-lg',
-    secondary: 'bg-amber-500 hover:bg-amber-600 text-white shadow-md hover:shadow-lg',
-    outline: 'bg-green-600 hover:bg-green-700 text-white border-2 border-green-600 hover:border-green-700 shadow-md hover:shadow-lg'
+    primary: 'bg-cyan-700 hover:bg-cyan-800 text-white shadow-md hover:shadow-lg',
+    secondary: 'bg-sky-600 hover:bg-sky-700 text-white shadow-md hover:shadow-lg',
+    outline: 'bg-white hover:bg-sky-50 text-sky-900 border-2 border-cyan-600 hover:border-cyan-700 shadow-sm hover:shadow-md'
   };
 
   const sizeStyles = {
